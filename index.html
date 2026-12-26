@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikash Mittal — Institute of Physics, Polish Academy of Sciences</title>
+
+  <!-- Google Fonts: Source Serif 4, IBM Plex Sans, IBM Plex Mono, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- Academicons & Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FBF9F5',
+            sand: '#F3EFE6',
+            surface: '#FFFFFF',
+            rule: '#E2DBD0',
+            ink: '#1F2421',
+            muted: '#5A625D',
+            tealDeep: '#146B70',
+            tealTint: '#E8F3F2',
+            coral: '#D15B34',
+            coralTint: '#FDEFE8',
+            saffron: '#D99226',
+            amberTint: '#FDF6E7',
+            indigoSlate: '#3B5B92',
+            indigoTint: '#EEF1F8',
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', '"Noto Sans Devanagari"', 'serif'],
+            sans: ['"IBM Plex Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            devanagari: ['"Noto Sans Devanagari"', '"IBM Plex Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      background-color: #FBF9F5;
+      color: #1F2421;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FBF9F5;
+      color: #1F2421;
+      font-family: 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-view {
+      display: none;
+      animation: pageFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-item {
+      position: relative;
+      transition: color 0.18s ease;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background-color: #146B70;
+      border-radius: 9999px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+    .nav-item.active {
+      color: #146B70;
+      font-weight: 600;
+    }
+    .nav-item.active::after {
+      transform: scaleX(1);
+    }
+    .ed-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2DBD0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .ed-card:hover {
+      border-color: rgba(20, 107, 112, 0.45);
+      box-shadow: 0 10px 26px -14px rgba(31, 36, 33, 0.16);
+    }
+    .diagram-bg {
+      background-color: #F3EFE6;
+      background-image: radial-gradient(rgba(20, 107, 112, 0.15) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .icon-badge:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY HEADER / NAVIGATION (NO BLOG) ==================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-rule">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark + Quantum Wave Mark -->
+      <a href="#home" onclick="navigate('home'); return false;" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-tealDeep text-paper flex items-center justify-center shadow-sm group-hover:bg-coral transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 15c2.2-6 4.4-6 6.6 0s4.4 6 6.6 0 4.4-6 6.6 0" />
+            <circle cx="9.6" cy="15" r="1.7" fill="#D99226" stroke="none" />
+            <circle cx="16.2" cy="15" r="1.7" fill="#FBF9F5" stroke="none" />
+            <path d="M3 22h22" stroke-opacity="0.35" stroke-width="1.4" />
+          </svg>
+        </span>
+        <span id="navBrandName" class="font-serif text-[18px] font-semibold text-ink tracking-tight">Vikash Mittal</span>
+      </a>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-muted" aria-label="Primary Navigation">
+        <a href="#home" data-route="home" onclick="navigate('home'); return false;" class="nav-item hover:text-ink py-1">Home</a>
+        <a href="#publications" data-route="publications" onclick="navigate('publications'); return false;" class="nav-item hover:text-ink py-1">Publications</a>
+        <a href="#activities" data-route="activities" onclick="navigate('activities'); return false;" class="nav-item hover:text-ink py-1">Academic Activities</a>
+        <a href="#cv" data-route="cv" onclick="navigate('cv'); return false;" class="nav-item hover:text-ink py-1">CV</a>
+        <a href="#news" data-route="news" onclick="navigate('news'); return false;" class="nav-item hover:text-ink py-1">News</a>
+        <a href="#contact" data-route="contact" onclick="navigate('contact'); return false;" class="nav-item hover:text-ink py-1">Contact Me</a>
+      </nav>
+
+      <!-- Language Switcher + Mobile Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-full border border-rule bg-surface p-0.5 text-xs font-medium shadow-xs" role="group" aria-label="Language switcher">
+          <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full transition-colors bg-tealDeep text-paper font-sans">
+            EN
+          </button>
+          <button id="langHiBtn" onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-full transition-colors text-muted hover:text-ink font-devanagari">
+            हिन्दुस्तानी
+          </button>
+        </div>
+
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-rule bg-surface text-ink hover:bg-sand transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+          <i id="menuIconOpen" class="fa-solid fa-bars text-sm w-4"></i>
+          <i id="menuIconClose" class="fa-solid fa-xmark text-sm w-4 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-rule bg-surface px-4 py-3 space-y-1 shadow-sm">
+      <button data-route="home" onclick="navigate('home'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Home</button>
+      <button data-route="publications" onclick="navigate('publications'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Publications</button>
+      <button data-route="activities" onclick="navigate('activities'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Academic Activities</button>
+      <button data-route="cv" onclick="navigate('cv'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">CV</button>
+      <button data-route="news" onclick="navigate('news'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">News</button>
+      <button data-route="contact" onclick="navigate('contact'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Contact Me</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT (MULTI-VIEW) ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- ========== PAGE 1: HOME ========== -->
+    <section id="view-home" class="page-view active space-y-12">
+      <!-- Hero Intro -->
+      <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
+        <!-- Arch-Framed Portrait with Orbital Quantum Ring SVG -->
+        <div class="shrink-0 flex flex-col items-center">
+          <div class="w-44 h-56 sm:w-48 sm:h-60 rounded-t-[96px] rounded-b-2xl bg-gradient-to-b from-tealDeep to-[#0F4E52] border-2 border-saffron/50 shadow-md relative overflow-hidden flex flex-col items-center justify-center text-paper">
+            <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 200 240" fill="none" aria-hidden="true">
+              <circle cx="100" cy="112" r="78" stroke="#FBF9F5" stroke-width="1" stroke-dasharray="4 4" />
+              <ellipse cx="100" cy="112" rx="68" ry="26" transform="rotate(-24 100 112)" stroke="#D99226" stroke-width="1.6" />
+              <ellipse cx="100" cy="112" rx="68" ry="26" transform="rotate(28 100 112)" stroke="#D15B34" stroke-width="1.6" />
+              <circle cx="152" cy="84" r="4.5" fill="#D15B34" />
+              <circle cx="48" cy="134" r="3.5" fill="#D99226" />
+              <circle cx="100" cy="34" r="3" fill="#FBF9F5" />
+            </svg>
+            <img
+              src="assets/profile.jpg"
+              alt="Dr. Vikash Mittal"
+              class="absolute inset-0 w-full h-full object-cover z-10"
+              onerror="this.style.display='none';"
+            />
+            <span class="relative font-serif text-5xl font-semibold tracking-tight select-none">VM</span>
+            <span class="relative mt-2.5 px-2.5 py-0.5 rounded-full bg-paper/15 border border-paper/30 text-[10px] font-mono uppercase tracking-widest text-paper">
+              IFPAN · Warsaw
+            </span>
+          </div>
+          <span class="mt-2.5 text-[11px] font-mono text-muted">
+            <i class="fa-solid fa-camera text-tealDeep/70 mr-1"></i>assets/profile.jpg
+          </span>
+        </div>
+
+        <!-- Bio & Social Icons -->
+        <div class="flex-1 text-center md:text-left space-y-4">
+          <div>
+            <h1 id="homeName" class="font-serif text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-tight">
+              Vikash Mittal
+            </h1>
+            <p id="homeSubName" class="font-devanagari text-lg text-coral font-medium mt-1">
+              विकाश मित्तल
+            </p>
+          </div>
+
+          <p id="homeRole" class="text-[15.5px] font-medium text-muted leading-snug">
+            <i class="fa-solid fa-building-columns text-tealDeep mr-1.5"></i>
+            adiunkt (Assistant Professor), Institute of Physics, Polish Academy of Sciences (IFPAN), Warsaw, Poland
+          </p>
+
+          <p id="homeBio" class="text-[15.5px] leading-relaxed text-ink/90 max-w-2xl mx-auto md:mx-0"></p>
+
+          <!-- Colorful Research Interest Pills -->
+          <div class="pt-1 space-y-2">
+            <div id="homeInterestsLabel" class="text-[11px] font-mono uppercase tracking-widest text-coral font-semibold">
+              Research Interests
+            </div>
+            <div id="homeInterestsList" class="flex flex-wrap justify-center md:justify-start gap-2"></div>
+          </div>
+
+          <!-- Colorful Circular Icon Badges + Labels (Privacy-safe: no email) -->
+          <div class="flex flex-wrap justify-center md:justify-start items-center gap-2.5 pt-3">
+            <a href="https://scholar.google.com/citations?user=Hz6Amv0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-surface border border-rule text-xs font-medium text-ink hover:border-indigoSlate hover:text-indigoSlate transition-colors">
+              <span class="icon-badge w-7 h-7 bg-indigoTint text-indigoSlate"><i class="ai ai-google-scholar text-sm"></i></span>
+              <span>Google Scholar</span>
+            </a>
+            <a href="https://orcid.org/0000-0002-4384-6992" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-surface border border-rule text-xs font-medium text-ink hover:border-tealDeep hover:text-tealDeep transition-colors">
+              <span class="icon-badge w-7 h-7 bg-tealTint text-tealDeep"><i class="ai ai-orcid text-sm"></i></span>
+              <span>ORCID</span>
+            </a>
+            <a href="https://arxiv.org/search/?query=Vikash+Mittal&searchtype=author" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-surface border border-rule text-xs font-medium text-ink hover:border-coral hover:text-coral transition-colors">
+              <span class="icon-badge w-7 h-7 bg-coralTint text-coral"><i class="ai ai-arxiv text-sm"></i></span>
+              <span>arXiv</span>
+            </a>
+            <button onclick="navigate('contact')" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-amberTint border border-saffron/30 text-xs font-medium text-saffron hover:bg-saffron hover:text-paper transition-colors">
+              <span class="icon-badge w-7 h-7 bg-surface text-saffron"><i class="fa-solid fa-paper-plane text-xs"></i></span>
+              <span id="homeContactBtn">Send a Message</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Colorful Bespoke Inline SVG Physics Motif Cards -->
+      <div class="pt-8 border-t border-rule space-y-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="homeThemesHeading" class="font-serif text-2xl font-semibold text-ink">
+            <i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>Research Themes
+          </h2>
+          <button onclick="navigate('publications')" id="homeThemesLink" class="text-xs font-mono text-tealDeep hover:text-coral transition-colors">
+            Explore publications →
+          </button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Theme 1: Quantum Walks -->
+          <article class="ed-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-1.5 bg-tealDeep"></div>
+            <div class="diagram-bg h-36 border-b border-rule flex items-center justify-center p-4">
+              <svg class="w-full h-full max-w-[240px]" viewBox="0 0 240 110" fill="none" aria-label="Discrete-time quantum walk interference wavepacket diagram">
+                <line x1="16" y1="88" x2="224" y2="88" stroke="#1F2421" stroke-opacity="0.3" stroke-width="1.4" />
+                <g fill="#5A625D" opacity="0.55">
+                  <circle cx="28" cy="88" r="2.2"/><circle cx="52" cy="88" r="2.2"/><circle cx="76" cy="88" r="2.2"/>
+                  <circle cx="100" cy="88" r="2.2"/><circle cx="120" cy="88" r="2.6" fill="#D15B34"/><circle cx="140" cy="88" r="2.2"/>
+                  <circle cx="164" cy="88" r="2.2"/><circle cx="188" cy="88" r="2.2"/><circle cx="212" cy="88" r="2.2"/>
+                </g>
+                <rect x="48" y="42" width="8" height="46" rx="2" fill="#3B5B92" fill-opacity="0.4"/>
+                <rect x="72" y="24" width="8" height="64" rx="2" fill="#146B70" fill-opacity="0.82"/>
+                <rect x="96" y="64" width="8" height="24" rx="2" fill="#D99226" fill-opacity="0.55"/>
+                <rect x="116" y="72" width="8" height="16" rx="2" fill="#D15B34" fill-opacity="0.65"/>
+                <rect x="136" y="60" width="8" height="28" rx="2" fill="#D99226" fill-opacity="0.55"/>
+                <rect x="160" y="18" width="8" height="70" rx="2" fill="#146B70" fill-opacity="0.92"/>
+                <rect x="184" y="48" width="8" height="40" rx="2" fill="#3B5B92" fill-opacity="0.45"/>
+                <path d="M24 86 C42 84, 52 20, 76 22 C96 24, 104 72, 120 72 C136 72, 144 16, 164 16 C188 16, 198 84, 216 86" stroke="#D15B34" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <span class="font-mono text-[10.5px] uppercase tracking-wider text-tealDeep font-semibold">01 · Dynamics</span>
+              <h3 id="theme1Title" class="font-serif text-lg font-semibold text-ink">Quantum Walks</h3>
+              <p id="theme1Desc" class="text-[13.5px] text-muted leading-relaxed">
+                Coined &amp; multi-component walkers, quantum magic, inhomogeneous coins, and hybrid entanglement generation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Theme 2: Few-Body & Tilted Lattices -->
+          <article class="ed-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-1.5 bg-coral"></div>
+            <div class="diagram-bg h-36 border-b border-rule flex items-center justify-center p-4">
+              <svg class="w-full h-full max-w-[240px]" viewBox="0 0 240 110" fill="none" aria-label="1D tilted optical lattice potential with interacting bosons">
+                <path d="M16 92 C28 92, 34 74, 46 74 C58 74, 62 84, 74 84 C86 84, 92 60, 104 60 C116 60, 120 70, 132 70 C144 70, 150 44, 162 44 C174 44, 178 54, 190 54 C202 54, 210 26, 224 26" stroke="#3B5B92" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="70" cy="74" r="6" fill="#D15B34" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="78" cy="74" r="6" fill="#D99226" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="132" cy="60" r="6" fill="#146B70" stroke="#FFFFFF" stroke-width="1.5"/>
+                <path d="M84 62 Q108 32 126 50" stroke="#D15B34" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"/>
+                <path d="M122 49l5 2-2-5" fill="#D15B34"/>
+                <text x="16" y="22" fill="#3B5B92" font-family="IBM Plex Mono, monospace" font-size="9">V(x) = V₀ cos²(kx) + F·x</text>
+              </svg>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <span class="font-mono text-[10.5px] uppercase tracking-wider text-coral font-semibold">02 · Correlations</span>
+              <h3 id="theme2Title" class="font-serif text-lg font-semibold text-ink">Few-Body &amp; Tilted Lattices</h3>
+              <p id="theme2Desc" class="text-[13.5px] text-muted leading-relaxed">
+                Locally interacting walkers, density-assisted tunneling of bosons, disorder, and multi-component fermions.
+              </p>
+            </div>
+          </article>
+
+          <!-- Theme 3: Geometric Phase & Topology -->
+          <article class="ed-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-1.5 bg-indigoSlate"></div>
+            <div class="diagram-bg h-36 border-b border-rule flex items-center justify-center p-4">
+              <svg class="w-full h-full max-w-[240px]" viewBox="0 0 240 110" fill="none" aria-label="Bloch Majorana sphere with geodesic arc and star nodes">
+                <circle cx="120" cy="55" r="40" stroke="#3B5B92" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.72"/>
+                <ellipse cx="120" cy="55" rx="40" ry="12" stroke="#146B70" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="120" y1="8" x2="120" y2="102" stroke="#5A625D" stroke-opacity="0.35" stroke-width="1"/>
+                <path d="M90 36 Q120 14 148 48" stroke="#D15B34" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M148 48 Q128 84 96 74" stroke="#D99226" stroke-width="2" stroke-dasharray="3 2" stroke-linecap="round"/>
+                <circle cx="90" cy="36" r="4.8" fill="#D15B34" stroke="#FFFFFF" stroke-width="1.4"/>
+                <circle cx="148" cy="48" r="4.8" fill="#D99226" stroke="#FFFFFF" stroke-width="1.4"/>
+                <circle cx="96" cy="74" r="4.2" fill="#146B70" stroke="#FFFFFF" stroke-width="1.4"/>
+                <text x="166" y="34" fill="#3B5B92" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">γ_G</text>
+              </svg>
+            </div>
+            <div class="p-5 space-y-1.5">
+              <span class="font-mono text-[10.5px] uppercase tracking-wider text-indigoSlate font-semibold">03 · Geometry</span>
+              <h3 id="theme3Title" class="font-serif text-lg font-semibold text-ink">Geometric Phase &amp; Topology</h3>
+              <p id="theme3Desc" class="text-[13.5px] text-muted leading-relaxed">
+                Majorana star representation, null phase curves, non-Hermitian topological phases, and cavity-QED effects.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Latest News Strip (Top 3) -->
+      <div class="pt-8 border-t border-rule space-y-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="homeNewsHeading" class="font-serif text-2xl font-semibold text-ink">
+            <i class="fa-solid fa-bullhorn text-coral mr-2 text-lg"></i>Latest News &amp; Updates
+          </h2>
+          <button onclick="navigate('news')" id="homeNewsAllLink" class="text-xs font-mono text-tealDeep hover:text-coral transition-colors">
+            All news →
+          </button>
+        </div>
+        <div id="homeNewsList" class="grid md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2: PUBLICATIONS ========== -->
+    <section id="view-publications" class="page-view space-y-7">
+      <div class="space-y-2 border-b border-rule pb-6">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-coral font-semibold" id="pubEyebrow">Peer-Reviewed &amp; Preprints</span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h1 id="pubTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+            <i class="fa-solid fa-book-open text-tealDeep mr-2 text-2xl"></i>Publications
+          </h1>
+          <span id="pubCount" class="text-xs font-mono text-muted">9 papers (2021–2026)</span>
+        </div>
+        <p id="pubSubtitle" class="text-sm text-muted max-w-2xl">
+          Complete list of journal articles and arXiv preprints ordered reverse chronologically, each paired with a schematic figure.
+        </p>
+      </div>
+
+      <!-- Controls: Year Filter Pills + Live Search -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="pubFilters" class="flex flex-wrap gap-2"></div>
+        <div class="relative w-full md:w-64 shrink-0">
+          <i class="fa-solid fa-magnifying-glass text-muted text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="pubSearch" type="search" oninput="renderPublications()" placeholder="Search title, author, journal…" class="w-full pl-9 pr-3 py-2 rounded-xl border border-rule bg-surface text-xs text-ink placeholder:text-muted focus:outline-none focus:border-tealDeep transition-colors" />
+        </div>
+      </div>
+
+      <!-- Publications List -->
+      <div id="pubList" class="space-y-8"></div>
+    </section>
+
+    <!-- ========== PAGE 3: ACADEMIC ACTIVITIES ========== -->
+    <section id="view-activities" class="page-view space-y-8">
+      <div class="space-y-2 border-b border-rule pb-6">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-tealDeep font-semibold" id="actEyebrow">Talks, Teaching &amp; Service</span>
+        <h1 id="actTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+          <i class="fa-solid fa-person-chalkboard text-coral mr-2 text-2xl"></i>Academic Activities
+        </h1>
+        <p id="actSubtitle" class="text-sm text-muted max-w-2xl">
+          Conference presentations, invited seminars, teaching assistantships at IISER Mohali, peer review, awards, and science outreach.
+        </p>
+      </div>
+
+      <!-- Colorful Summary Stat Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="ed-card rounded-2xl p-4 flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-xl bg-coralTint text-coral flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-person-chalkboard text-lg"></i>
+          </span>
+          <div>
+            <div class="font-serif text-2xl font-semibold text-ink leading-none">16</div>
+            <div id="statPresLabel" class="text-[11.5px] font-mono text-muted mt-1">Presentations</div>
+          </div>
+        </div>
+        <div class="ed-card rounded-2xl p-4 flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-xl bg-indigoTint text-indigoSlate flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-graduation-cap text-lg"></i>
+          </span>
+          <div>
+            <div class="font-serif text-2xl font-semibold text-ink leading-none">6</div>
+            <div id="statTaLabel" class="text-[11.5px] font-mono text-muted mt-1">Courses TA'd</div>
+          </div>
+        </div>
+        <div class="ed-card rounded-2xl p-4 flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-xl bg-amberTint text-saffron flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-award text-lg"></i>
+          </span>
+          <div>
+            <div class="font-serif text-2xl font-semibold text-ink leading-none">4</div>
+            <div id="statAwardLabel" class="text-[11.5px] font-mono text-muted mt-1">Awards</div>
+          </div>
+        </div>
+        <div class="ed-card rounded-2xl p-4 flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-xl bg-tealTint text-tealDeep flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-seedling text-lg"></i>
+          </span>
+          <div>
+            <div class="font-serif text-2xl font-semibold text-ink leading-none">6+</div>
+            <div id="statOutreachLabel" class="text-[11.5px] font-mono text-muted mt-1">Outreach &amp; Service</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="actTabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Activities List -->
+      <div id="actList" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ========== PAGE 4: CV (NO REFERENCES / REFEREES) ========== -->
+    <section id="view-cv" class="page-view space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-rule pb-6">
+        <div class="space-y-1">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-saffron font-semibold" id="cvEyebrow">Academic Record</span>
+          <h1 id="cvTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+            <i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>Curriculum Vitae
+          </h1>
+        </div>
+        <a href="assets/cv.pdf" download onclick="showToast(t('toast_cv')); return false;" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tealDeep text-paper text-sm font-medium hover:bg-coral transition-colors self-start sm:self-auto shadow-sm">
+          <i class="fa-solid fa-download"></i>
+          <span id="cvDownloadBtn">Download PDF (assets/cv.pdf)</span>
+        </a>
+      </div>
+      <div id="cvContent" class="space-y-10"></div>
+    </section>
+
+    <!-- ========== PAGE 5: NEWS ========== -->
+    <section id="view-news" class="page-view space-y-8">
+      <div class="space-y-2 border-b border-rule pb-6">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-tealDeep font-semibold" id="newsEyebrow">Recent Updates</span>
+        <h1 id="newsTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+          <i class="fa-solid fa-newspaper text-coral mr-2 text-2xl"></i>News &amp; Updates
+        </h1>
+        <p id="newsSubtitle" class="text-sm text-muted">Latest milestones on positions, talks, and publications.</p>
+      </div>
+      <div id="newsArchive" class="divide-y divide-rule border border-rule rounded-2xl bg-surface px-5 sm:px-7"></div>
+    </section>
+
+    <!-- ========== PAGE 6: CONTACT ME (PRIVACY-SAFE, FIXED SINGLE SECTION) ========== -->
+    <section id="view-contact" class="page-view space-y-8">
+      <div class="space-y-2 border-b border-rule pb-6">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-indigoSlate font-semibold" id="contactEyebrow">Correspondence</span>
+        <h1 id="contactTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+          <i class="fa-solid fa-paper-plane text-tealDeep mr-2 text-2xl"></i>Contact Me
+        </h1>
+        <p id="contactSubtitle" class="text-sm text-muted max-w-2xl">
+          Reach out regarding collaborations, talks, quantum walks, or few-body physics.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-[1fr_1.45fr] gap-6 items-start">
+        <!-- Left Column: Address, Academic Profiles & Collaboration Note -->
+        <div class="space-y-5">
+          <!-- Institution & Address Card -->
+          <div class="ed-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-tealTint text-tealDeep flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot text-base"></i>
+              </span>
+              <h2 id="contactOfficeHeading" class="font-serif text-xl font-semibold text-ink">Institution &amp; Address</h2>
+            </div>
+            <p class="text-sm text-ink leading-relaxed">
+              <strong>Institute of Physics, Polish Academy of Sciences (IFPAN)</strong><br />
+              Al. Lotników 32/46<br />
+              02-668 Warsaw, Poland
+            </p>
+            <div class="pt-2 border-t border-rule text-xs font-mono text-muted">
+              <i class="fa-solid fa-users text-coral mr-1.5"></i>adiunkt, Theory of Quantum Systems group
+            </div>
+          </div>
+
+          <!-- Academic Profiles Card -->
+          <div class="ed-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-indigoTint text-indigoSlate flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-id-badge text-base"></i>
+              </span>
+              <h2 id="contactProfilesHeading" class="font-serif text-xl font-semibold text-ink">Academic Profiles</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://scholar.google.com/citations?user=Hz6Amv0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigoTint border border-indigoSlate/20 text-indigoSlate text-xs font-medium hover:bg-indigoSlate hover:text-paper transition-colors">
+                <i class="ai ai-google-scholar text-sm"></i>
+                <span>Google Scholar</span>
+              </a>
+              <a href="https://orcid.org/0000-0002-4384-6992" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-tealTint border border-tealDeep/20 text-tealDeep text-xs font-medium hover:bg-tealDeep hover:text-paper transition-colors">
+                <i class="ai ai-orcid text-sm"></i>
+                <span>ORCID</span>
+              </a>
+              <a href="https://arxiv.org/search/?query=Vikash+Mittal&searchtype=author" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-coralTint border border-coral/20 text-coral text-xs font-medium hover:bg-coral hover:text-paper transition-colors">
+                <i class="ai ai-arxiv text-sm"></i>
+                <span>arXiv</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Research Collaboration Note Card -->
+          <div class="ed-card rounded-2xl p-6 space-y-2.5 bg-sand/40">
+            <div class="flex items-center gap-2.5 text-tealDeep font-serif text-lg font-semibold">
+              <i class="fa-solid fa-handshake-angle text-saffron"></i>
+              <span id="contactCollabHeading">Research Collaborations</span>
+            </div>
+            <p id="contactCollabText" class="text-sm text-ink/85 leading-relaxed">
+              I am always open to discussions and new collaborations in quantum walks, few-body dynamics, and disordered systems.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Privacy-Safe Quick Message Form -->
+        <!-- Note: To receive messages live on GitHub Pages, set action="https://formspree.io/f/YOUR_FORM_ID" method="POST" -->
+        <div class="ed-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-amberTint text-saffron flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-comment-dots text-base"></i>
+            </span>
+            <div>
+              <h2 id="contactFormTitle" class="font-serif text-xl font-semibold text-ink">Send a Quick Message</h2>
+              <p id="contactFormSubtitle" class="text-xs text-muted">Direct email addresses are intentionally omitted for privacy.</p>
+            </div>
+          </div>
+
+          <!-- Inline Confirmation Box -->
+          <div id="contactConfirmation" class="hidden rounded-xl bg-tealTint border border-tealDeep/25 p-5 text-sm text-tealDeep space-y-2.5">
+            <div class="font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-base"></i>
+              <span id="contactConfirmTitle">Thank you — your message has been received!</span>
+            </div>
+            <p id="contactConfirmBody" class="text-xs text-ink/80 leading-relaxed">
+              Your note has been recorded in this preview. Once connected to a Formspree endpoint on GitHub Pages, submissions will be delivered securely without exposing any email address.
+            </p>
+            <button type="button" onclick="resetContactForm()" class="mt-1 inline-flex items-center gap-1.5 text-xs font-mono font-medium text-tealDeep underline hover:text-coral transition-colors">
+              <i class="fa-solid fa-rotate-left text-[10px]"></i>
+              <span id="contactSendAnother">Send another message</span>
+            </button>
+          </div>
+
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="grid sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="cName" id="labelName" class="text-xs font-mono text-muted">Name *</label>
+              <input id="cName" name="name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors" />
+            </div>
+            <div class="space-y-1">
+              <label for="cAffiliation" id="labelAffiliation" class="text-xs font-mono text-muted">Email or Affiliation (optional)</label>
+              <input id="cAffiliation" name="affiliation" type="text" placeholder="Institution or contact" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors" />
+            </div>
+            <div class="sm:col-span-2 space-y-1">
+              <label for="cTopic" id="labelTopic" class="text-xs font-mono text-muted">Topic</label>
+              <select id="cTopic" name="topic" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors">
+                <option value="Collaboration">Collaboration</option>
+                <option value="Talk Invitation">Talk Invitation</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 space-y-1">
+              <label for="cMessage" id="labelMessage" class="text-xs font-mono text-muted">Message *</label>
+              <textarea id="cMessage" name="message" rows="5" required placeholder="Write your message here…" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep resize-y transition-colors"></textarea>
+            </div>
+            <div class="sm:col-span-2 pt-1">
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealDeep text-paper text-sm font-medium hover:bg-coral transition-colors shadow-sm">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span id="contactFormBtn">Send Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-rule bg-sand/75 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div id="footerCopy">© 2026 Vikash Mittal · Institute of Physics, Polish Academy of Sciences</div>
+      <div class="flex items-center gap-4">
+        <a href="https://scholar.google.com/citations?user=Hz6Amv0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-indigoSlate transition-colors inline-flex items-center gap-1">
+          <i class="ai ai-google-scholar"></i> Scholar
+        </a>
+        <a href="https://orcid.org/0000-0002-4384-6992" target="_blank" rel="noopener noreferrer" class="hover:text-tealDeep transition-colors inline-flex items-center gap-1">
+          <i class="ai ai-orcid"></i> ORCID
+        </a>
+        <a href="https://arxiv.org/search/?query=Vikash+Mittal&searchtype=author" target="_blank" rel="noopener noreferrer" class="hover:text-coral transition-colors inline-flex items-center gap-1">
+          <i class="ai ai-arxiv"></i> arXiv
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BIBTEX MODAL ==================== -->
+  <div id="bibtexModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="bibtexModalTitle" onclick="if(event.target === this) closeBibtexModal()">
+    <div class="bg-surface border border-rule rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-rule bg-sand/60">
+        <h3 id="bibtexModalTitle" class="font-serif text-lg font-semibold text-ink">
+          <i class="fa-solid fa-quote-left text-tealDeep mr-2 text-sm"></i>BibTeX Citation
+        </h3>
+        <button onclick="closeBibtexModal()" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-paper transition-colors" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <pre id="bibtexContent" class="font-mono text-xs bg-paper border border-rule rounded-xl p-4 overflow-x-auto text-ink leading-relaxed"></pre>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeBibtexModal()" class="px-4 py-2 rounded-xl border border-rule text-xs font-medium text-muted hover:text-ink transition-colors">Close</button>
+          <button onclick="copyText(activeBibtex, t('toast_bibtex'))" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tealDeep text-paper text-xs font-medium hover:bg-coral transition-colors">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy BibTeX</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-ink text-paper text-xs font-medium shadow-lg"></div>
+
+  <script>
+    // ==================== STATE ====================
+    let currentLang = 'en';
+    let pubYearFilter = 'all';
+    let actTab = 'all';
+    let activeBibtex = '';
+
+    // ==================== TRANSLATIONS ====================
+    const i18n = {
+      en: {
+        brand: 'Vikash Mittal',
+        nav: {
+          home: 'Home',
+          publications: 'Publications',
+          activities: 'Academic Activities',
+          cv: 'CV',
+          news: 'News',
+          contact: 'Contact Me',
+        },
+        homeName: 'Vikash Mittal',
+        homeSubName: 'विकाश मित्तल',
+        homeRole: '<i class="fa-solid fa-building-columns text-tealDeep mr-1.5"></i>adiunkt (Assistant Professor), Institute of Physics, Polish Academy of Sciences (IFPAN), Warsaw, Poland',
+        homeBio: 'I am a theoretical physicist working at the intersection of quantum information, quantum walks, and few-body dynamics. Before joining <span class="text-tealDeep font-medium">IFPAN Warsaw</span> (with Prof. Tomasz Sowiński) as an adiunkt in March 2026, I was an NSTC Research Fellow at <span class="text-tealDeep font-medium">National Central University</span> and a Postdoctoral Research Fellow at <span class="text-tealDeep font-medium">National Tsing Hua University</span>, Taiwan. I earned my Ph.D. and M.S. in Physics from <span class="text-tealDeep font-medium">IISER Mohali</span>, after completing my B.Sc.(H) in Physics at <span class="text-tealDeep font-medium">Hansraj College, University of Delhi</span>.',
+        homeInterestsLabel: 'Research Interests',
+        interests: ['Quantum Information', 'Quantum Walks', 'Dynamics of Few-Body Systems', 'Disordered Systems', 'Multi-Component Fermions'],
+        homeContactBtn: 'Send a Message',
+        homeThemesHeading: '<i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>Research Themes',
+        homeThemesLink: 'Explore publications →',
+        theme1Title: 'Quantum Walks',
+        theme1Desc: 'Coined & multi-component walkers, quantum magic, inhomogeneous coins, and hybrid entanglement generation.',
+        theme2Title: 'Few-Body & Tilted Lattices',
+        theme2Desc: 'Locally interacting walkers, density-assisted tunneling of bosons, disorder, and multi-component fermions.',
+        theme3Title: 'Geometric Phase & Topology',
+        theme3Desc: 'Majorana star representation, null phase curves, non-Hermitian topological phases, and cavity-QED effects.',
+        homeNewsHeading: '<i class="fa-solid fa-bullhorn text-coral mr-2 text-lg"></i>Latest News &amp; Updates',
+        homeNewsAllLink: 'All news →',
+        pubEyebrow: 'Peer-Reviewed & Preprints',
+        pubTitle: '<i class="fa-solid fa-book-open text-tealDeep mr-2 text-2xl"></i>Publications',
+        pubSubtitle: 'Complete list of journal articles and arXiv preprints ordered reverse chronologically, each paired with a schematic figure.',
+        copyBibtex: 'BibTeX',
+        actEyebrow: 'Talks, Teaching & Service',
+        actTitle: '<i class="fa-solid fa-person-chalkboard text-coral mr-2 text-2xl"></i>Academic Activities',
+        actSubtitle: 'Conference presentations, invited seminars, teaching assistantships at IISER Mohali, peer review, awards, and science outreach.',
+        statPresLabel: 'Presentations',
+        statTaLabel: "Courses TA'd",
+        statAwardLabel: 'Awards',
+        statOutreachLabel: 'Outreach & Service',
+        actTabs: { all: 'All', talks: 'Talks & Posters', teaching: 'Teaching', outreach: 'Outreach & Service' },
+        cvEyebrow: 'Academic Record',
+        cvTitle: '<i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>Curriculum Vitae',
+        cvDownloadBtn: 'Download PDF (assets/cv.pdf)',
+        newsEyebrow: 'Recent Updates',
+        newsTitle: '<i class="fa-solid fa-newspaper text-coral mr-2 text-2xl"></i>News &amp; Updates',
+        newsSubtitle: 'Latest milestones on positions, talks, and publications.',
+        contactEyebrow: 'Correspondence',
+        contactTitle: '<i class="fa-solid fa-paper-plane text-tealDeep mr-2 text-2xl"></i>Contact Me',
+        contactSubtitle: 'Reach out regarding collaborations, talks, quantum walks, or few-body physics.',
+        contactOfficeHeading: 'Institution & Address',
+        contactProfilesHeading: 'Academic Profiles',
+        contactCollabHeading: 'Research Collaborations',
+        contactCollabText: 'I am always open to discussions and new collaborations in quantum walks, few-body dynamics, and disordered systems.',
+        contactFormTitle: 'Send a Quick Message',
+        contactFormSubtitle: 'Direct email addresses are intentionally omitted for privacy.',
+        contactConfirmTitle: 'Thank you — your message has been received!',
+        contactConfirmBody: 'Your note has been recorded in this preview. Once connected to a Formspree endpoint on GitHub Pages, submissions will be delivered securely without exposing any email address.',
+        contactSendAnother: 'Send another message',
+        labelName: 'Name *',
+        labelAffiliation: 'Email or Affiliation (optional)',
+        labelTopic: 'Topic',
+        labelMessage: 'Message *',
+        contactFormBtn: 'Send Message',
+        footerCopy: '© 2026 Vikash Mittal · Institute of Physics, Polish Academy of Sciences',
+        toast_bibtex: 'BibTeX copied to clipboard!',
+        toast_cv: 'In the live GitHub Pages site, this downloads assets/cv.pdf.',
+      },
+      hi: {
+        brand: 'विकाश मित्तल',
+        nav: {
+          home: 'होम',
+          publications: 'प्रकाशन',
+          activities: 'शैक्षणिक गतिविधियाँ',
+          cv: 'सीवी',
+          news: 'समाचार',
+          contact: 'संपर्क करें',
+        },
+        homeName: 'विकाश मित्तल',
+        homeSubName: 'Vikash Mittal',
+        homeRole: '<i class="fa-solid fa-building-columns text-tealDeep mr-1.5"></i>एडियंक्ट (सहायक प्रोफेसर), भौतिकी संस्थान, पोलिश विज्ञान अकादमी (IFPAN), वारसॉ, पोलैंड',
+        homeBio: 'मैं क्वांटम सूचना, क्वांटम वॉक्स और फ़्यू-बॉडी गतिकी के क्षेत्र में कार्यरत एक सैद्धांतिक भौतिकविद् हूँ। मार्च 2026 में प्रो. टोमाज़ सोविंस्की के साथ <span class="text-tealDeep font-medium">IFPAN वारसॉ</span> में एडियंक्ट के रूप में जुड़ने से पहले, मैं ताइवान के <span class="text-tealDeep font-medium">नेशनल सेंट्रल यूनिवर्सिटी</span> में NSTC रिसर्च फ़ेलो और <span class="text-tealDeep font-medium">नेशनल त्सिंग हुआ यूनिवर्सिटी</span> में पोस्टडॉक्टरल रिसर्च फ़ेलो था। मैंने <span class="text-tealDeep font-medium">IISER मोहाली</span> से भौतिकी में Ph.D. और M.S. तथा <span class="text-tealDeep font-medium">हंसराज कॉलेज, दिल्ली विश्वविद्यालय</span> से B.Sc.(H) किया है।',
+        homeInterestsLabel: 'शोध क्षेत्र',
+        interests: ['क्वांटम सूचना', 'क्वांटम वॉक्स', 'फ़्यू-बॉडी सिस्टम की गतिकी', 'डिसऑर्डर्ड सिस्टम', 'मल्टी-कंपोनेंट फ़र्मियन'],
+        homeContactBtn: 'संदेश भेजें',
+        homeThemesHeading: '<i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>शोध विषय',
+        homeThemesLink: 'सभी प्रकाशन देखें →',
+        theme1Title: 'क्वांटम वॉक्स',
+        theme1Desc: 'क्वांटम मैजिक, असमान कॉइन्स, मल्टी-कंपोनेंट वॉकर और हाइब्रिड एंटैंगलमेंट निर्माण।',
+        theme2Title: 'फ़्यू-बॉडी और झुके हुए लैटिस',
+        theme2Desc: 'स्थानीय रूप से परस्पर क्रिया करने वाले वॉकर, बोसॉन टनलिंग और डिसऑर्डर गतिकी।',
+        theme3Title: 'ज्यामितीय फ़ेज़ और टोपोलॉजी',
+        theme3Desc: 'मेजराना स्टार प्रतिनिधित्व, नल फ़ेज़ कर्व्स, नॉन-हर्मिशियन टोपोलॉजिकल फ़ेज़ और कैविटी-QED।',
+        homeNewsHeading: '<i class="fa-solid fa-bullhorn text-coral mr-2 text-lg"></i>ताज़ा समाचार और अपडेट्स',
+        homeNewsAllLink: 'सभी समाचार →',
+        pubEyebrow: 'शोध पत्र एवं प्रीप्रिंट',
+        pubTitle: '<i class="fa-solid fa-book-open text-tealDeep mr-2 text-2xl"></i>प्रकाशन',
+        pubSubtitle: 'जर्नल लेखों और arXiv प्रीप्रिंट की उल्टे कालानुक्रमिक सूची, प्रत्येक के साथ प्रतीकात्मक चित्र।',
+        copyBibtex: 'BibTeX',
+        actEyebrow: 'व्याख्यान, शिक्षण और सेवा',
+        actTitle: '<i class="fa-solid fa-person-chalkboard text-coral mr-2 text-2xl"></i>शैक्षणिक गतिविधियाँ',
+        actSubtitle: 'सम्मेलन प्रस्तुतियाँ, आमंत्रित सेमिनार, IISER मोहाली में शिक्षण सहायता, समीक्षा कार्य, पुरस्कार और विज्ञान प्रसार।',
+        statPresLabel: 'प्रस्तुतियाँ',
+        statTaLabel: 'शिक्षण पाठ्यक्रम',
+        statAwardLabel: 'पुरस्कार',
+        statOutreachLabel: 'प्रसार और सेवा',
+        actTabs: { all: 'सभी', talks: 'व्याख्यान व पोस्टर', teaching: 'शिक्षण', outreach: 'प्रसार और सेवा' },
+        cvEyebrow: 'शैक्षणिक रिकॉर्ड',
+        cvTitle: '<i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>जीवन वृत्त (CV)',
+        cvDownloadBtn: 'PDF डाउनलोड करें (assets/cv.pdf)',
+        newsEyebrow: 'हाल के अपडेट्स',
+        newsTitle: '<i class="fa-solid fa-newspaper text-coral mr-2 text-2xl"></i>समाचार और अपडेट्स',
+        newsSubtitle: 'नए पदों, व्याख्यानों और प्रकाशनों की प्रमुख सूचनाएँ।',
+        contactEyebrow: 'पत्राचार',
+        contactTitle: '<i class="fa-solid fa-paper-plane text-tealDeep mr-2 text-2xl"></i>संपर्क करें',
+        contactSubtitle: 'शोध सहयोग, व्याख्यान, क्वांटम वॉक्स या फ़्यू-बॉडी भौतिकी से संबंधित संवाद के लिए नीचे संपर्क करें।',
+        contactOfficeHeading: 'संस्थान और पता',
+        contactProfilesHeading: 'शैक्षणिक प्रोफ़ाइल',
+        contactCollabHeading: 'शोध सहयोग',
+        contactCollabText: 'मैं क्वांटम वॉक्स, फ़्यू-बॉडी गतिकी और डिसऑर्डर्ड सिस्टम में नई चर्चाओं व शोध सहयोग के लिए सदैव तत्पर हूँ।',
+        contactFormTitle: 'त्वरित संदेश भेजें',
+        contactFormSubtitle: 'गोपनीयता के लिए इस पृष्ठ पर ईमेल पते नहीं दिखाए गए हैं।',
+        contactConfirmTitle: 'धन्यवाद — आपका संदेश प्राप्त हो गया है!',
+        contactConfirmBody: 'इस प्रीव्यू में आपका संदेश दर्ज कर लिया गया है। GitHub Pages पर Formspree लिंक जोड़ने के बाद संदेश सीधे व सुरक्षित रूप से प्राप्त होंगे।',
+        contactSendAnother: 'एक और संदेश भेजें',
+        labelName: 'नाम *',
+        labelAffiliation: 'ईमेल या संस्थान (वैकल्पिक)',
+        labelTopic: 'विषय',
+        labelMessage: 'संदेश *',
+        contactFormBtn: 'संदेश भेजें',
+        footerCopy: '© 2026 विकाश मित्तल · भौतिकी संस्थान, पोलिश विज्ञान अकादमी',
+        toast_bibtex: 'BibTeX कॉपी हो गया!',
+        toast_cv: 'लाइव GitHub Pages साइट में यह assets/cv.pdf डाउनलोड करेगा।',
+      },
+    };
+    function t(key) { return i18n[currentLang][key] || key; }
+
+    // ==================== COLORFUL INLINE SVG THUMBNAILS ====================
+    function getPaperSvg(iconKey) {
+      const svgs = {
+        lattice: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><path d="M8 50 C16 50, 20 38, 28 38 C36 38, 40 44, 48 44 C56 44, 60 26, 68 26 C74 26, 78 20, 82 20" stroke="#3B5B92" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="31" r="4.2" fill="#D15B34"/><circle cx="48" cy="37" r="4.2" fill="#146B70"/><path d="M32 25 Q40 12 46 27" stroke="#D99226" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></svg>`,
+        multicomp: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><path d="M10 38 C20 14, 30 50, 44 32 C58 14, 68 48, 78 24" stroke="#146B70" stroke-width="2.2" stroke-linecap="round"/><path d="M10 26 C22 48, 34 18, 44 34 C54 50, 66 20, 78 40" stroke="#D15B34" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2"/></svg>`,
+        interacting: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><line x1="10" y1="44" x2="78" y2="44" stroke="#5A625D" stroke-opacity="0.4" stroke-width="1.4"/><circle cx="32" cy="44" r="6" fill="#146B70"/><circle cx="56" cy="44" r="6" fill="#D15B34"/><path d="M38 36 Q44 24 50 36" stroke="#D99226" stroke-width="1.7" stroke-dasharray="2 2"/><path d="M18 28l10 10M70 28L60 38" stroke="#3B5B92" stroke-width="1.4" stroke-opacity="0.7"/></svg>`,
+        magic: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><polygon points="44,10 68,26 59,52 29,52 20,26" stroke="#3B5B92" stroke-width="1.8" stroke-dasharray="3 2" fill="#FFFFFF" fill-opacity="0.7"/><path d="M44 16l3.4 8.6 8.6 3.4-8.6 3.4L44 40l-3.4-8.6L32 28l8.6-3.4z" fill="#D99226"/></svg>`,
+        hybrid: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><circle cx="28" cy="32" r="14" stroke="#146B70" stroke-width="2" fill="#E8F3F2"/><circle cx="60" cy="32" r="14" stroke="#D15B34" stroke-width="2" fill="#FDEFE8"/><circle cx="44" cy="32" r="3.2" fill="#3B5B92"/><path d="M28 32c6-8 10-8 16 0s10 8 16 0" stroke="#1F2421" stroke-width="1.3" stroke-opacity="0.65"/></svg>`,
+        parrondo: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><circle cx="34" cy="34" r="15" stroke="#146B70" stroke-width="2" fill="#E8F3F2"/><text x="29" y="38" fill="#146B70" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">A</text><circle cx="54" cy="30" r="15" stroke="#D15B34" stroke-width="2" fill="#FDEFE8"/><text x="49" y="34" fill="#D15B34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">B</text></svg>`,
+        cavity: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><path d="M18 14 C12 24, 12 40, 18 50" stroke="#3B5B92" stroke-width="2.6" stroke-linecap="round"/><path d="M70 14 C76 24, 76 40, 70 50" stroke="#3B5B92" stroke-width="2.6" stroke-linecap="round"/><path d="M22 32c6-12 10-12 16 0s10 12 16 0 10-12 12 0" stroke="#D15B34" stroke-width="2" stroke-linecap="round"/><circle cx="44" cy="32" r="3.8" fill="#D99226"/></svg>`,
+        majorana: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><circle cx="44" cy="32" r="20" stroke="#3B5B92" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.75"/><ellipse cx="44" cy="32" rx="20" ry="6" stroke="#146B70" stroke-opacity="0.5" stroke-dasharray="2 2"/><path d="M30 22 Q44 12 58 28" stroke="#D15B34" stroke-width="2"/><circle cx="30" cy="22" r="3.2" fill="#D15B34"/><circle cx="58" cy="28" r="3.2" fill="#D99226"/><circle cx="36" cy="44" r="3" fill="#146B70"/></svg>`,
+        nonherm: `<svg viewBox="0 0 88 64" class="w-full h-full" fill="none"><line x1="12" y1="44" x2="76" y2="44" stroke="#5A625D" stroke-opacity="0.4" stroke-width="1.2"/><rect x="16" y="16" width="8" height="28" rx="1.5" fill="#D15B34"/><rect x="28" y="34" width="8" height="10" rx="1.5" fill="#3B5B92" fill-opacity="0.55"/><rect x="40" y="38" width="8" height="6" rx="1.5" fill="#146B70" fill-opacity="0.35"/><rect x="52" y="34" width="8" height="10" rx="1.5" fill="#3B5B92" fill-opacity="0.55"/><rect x="64" y="20" width="8" height="24" rx="1.5" fill="#D99226"/></svg>`,
+      };
+      return svgs[iconKey] || svgs.multicomp;
+    }
+
+    // ==================== DATA FROM CV.TEX ====================
+    const publicationsData = [
+      {
+        year: 2026,
+        icon: 'lattice',
+        title: 'Dynamics of two bosons with density-assisted tunneling in a one-dimensional tilted lattice',
+        authors: 'Muhammad S. Hasan, <strong>Vikash Mittal</strong>, Tomasz Sowiński',
+        venue: 'arXiv:2610.28278 (2026)',
+        venueUrl: 'https://arxiv.org/abs/2610.28278',
+        arxiv: 'arXiv:2610.28278',
+        arxivUrl: 'https://arxiv.org/abs/2610.28278',
+        bibtex: `@article{hasan2026dynamics,\n  author  = {Hasan, Muhammad S. and Mittal, Vikash and Sowi\\'{n}ski, Tomasz},\n  title   = {Dynamics of two bosons with density-assisted tunneling in a one-dimensional tilted lattice},\n  journal = {arXiv preprint arXiv:2610.28278},\n  year    = {2026}\n}`
+      },
+      {
+        year: 2026,
+        icon: 'multicomp',
+        title: 'Controlled dynamics of a multi-component discrete-time quantum walker',
+        authors: '<strong>Vikash Mittal</strong>, Tomasz Sowiński',
+        venue: 'arXiv:2608.13161 (2026)',
+        venueUrl: 'https://arxiv.org/abs/2608.13161',
+        arxiv: 'arXiv:2608.13161',
+        arxivUrl: 'https://arxiv.org/abs/2608.13161',
+        bibtex: `@article{mittal2026controlled,\n  author  = {Mittal, Vikash and Sowi\\'{n}ski, Tomasz},\n  title   = {Controlled dynamics of a multi-component discrete-time quantum walker},\n  journal = {arXiv preprint arXiv:2608.13161},\n  year    = {2026}\n}`
+      },
+      {
+        year: 2026,
+        icon: 'interacting',
+        title: 'Discrete time quantum walk of locally interacting walkers',
+        authors: '<strong>Vikash Mittal</strong>, Tomasz Sowiński',
+        venue: 'Phys. Rev. A 113, 012435 (2026)',
+        venueUrl: 'https://journals.aps.org/pra/abstract/10.1103/tg6f-v65l',
+        arxiv: 'arXiv:2510.26612',
+        arxivUrl: 'https://arxiv.org/abs/2510.26612',
+        bibtex: `@article{mittal2026interacting,\n  author  = {Mittal, Vikash and Sowi\\'{n}ski, Tomasz},\n  title   = {Discrete time quantum walk of locally interacting walkers},\n  journal = {Phys. Rev. A},\n  volume  = {113},\n  pages   = {012435},\n  year    = {2026}\n}`
+      },
+      {
+        year: 2026,
+        icon: 'magic',
+        title: 'Quantum Magic in Discrete-Time Quantum Walk',
+        authors: '<strong>Vikash Mittal</strong>, Yi-Ping Huang',
+        venue: 'Phys. Rev. Research 8, 013124 (2026)',
+        venueUrl: 'https://journals.aps.org/prresearch/pdf/10.1103/7rwg-lhpv',
+        arxiv: 'arXiv:2506.17783',
+        arxivUrl: 'https://arxiv.org/abs/2506.17783',
+        bibtex: `@article{mittal2026magic,\n  author  = {Mittal, Vikash and Huang, Yi-Ping},\n  title   = {Quantum Magic in Discrete-Time Quantum Walk},\n  journal = {Phys. Rev. Research},\n  volume  = {8},\n  pages   = {013124},\n  year    = {2026}\n}`
+      },
+      {
+        year: 2025,
+        icon: 'hybrid',
+        title: 'Deterministic generation of hybrid entangled states using quantum walks',
+        authors: 'Jaskaran Singh, <strong>Vikash Mittal</strong>, Soumyakanti Bose',
+        venue: 'Quantum Inf. Process 24, 269 (2025)',
+        venueUrl: 'https://doi.org/10.1007/s11128-025-04886-4',
+        arxiv: 'arXiv:2311.02419',
+        arxivUrl: 'https://arxiv.org/abs/2311.02419',
+        bibtex: `@article{singh2025hybrid,\n  author  = {Singh, Jaskaran and Mittal, Vikash and Bose, Soumyakanti},\n  title   = {Deterministic generation of hybrid entangled states using quantum walks},\n  journal = {Quantum Inf. Process},\n  volume  = {24},\n  pages   = {269},\n  year    = {2025}\n}`
+      },
+      {
+        year: 2024,
+        icon: 'parrondo',
+        title: "Parrondo's paradox in quantum walks with inhomogeneous coins",
+        authors: '<strong>Vikash Mittal</strong>, Yi-Ping Huang',
+        venue: 'Phys. Rev. A 110, 052440 (2024)',
+        venueUrl: 'https://journals.aps.org/pra/abstract/10.1103/PhysRevA.110.052440',
+        arxiv: 'arXiv:2407.16558',
+        arxivUrl: 'https://arxiv.org/abs/2407.16558',
+        bibtex: `@article{mittal2024parrondo,\n  author  = {Mittal, Vikash and Huang, Yi-Ping},\n  title   = {Parrondo's paradox in quantum walks with inhomogeneous coins},\n  journal = {Phys. Rev. A},\n  volume  = {110},\n  pages   = {052440},\n  year    = {2024}\n}`
+      },
+      {
+        year: 2022,
+        icon: 'cavity',
+        title: 'Geometric phase assisted observation of non-inertial cavity-QED effects',
+        authors: 'Navdeep Arya, <strong>Vikash Mittal</strong>, Kinjalk Lochan, Sandeep K. Goyal',
+        venue: 'Phys. Rev. D 106, 045011 (2022)',
+        venueUrl: 'https://journals.aps.org/prd/abstract/10.1103/PhysRevD.106.045011',
+        arxiv: 'arXiv:2204.06595',
+        arxivUrl: 'https://arxiv.org/abs/2204.06595',
+        bibtex: `@article{arya2022geometric,\n  author  = {Arya, Navdeep and Mittal, Vikash and Lochan, Kinjalk and Goyal, Sandeep K.},\n  title   = {Geometric phase assisted observation of non-inertial cavity-QED effects},\n  journal = {Phys. Rev. D},\n  volume  = {106},\n  pages   = {045011},\n  year    = {2022}\n}`
+      },
+      {
+        year: 2022,
+        icon: 'majorana',
+        title: 'Geometric decomposition of geodesics and null phase curves using Majorana star representation',
+        authors: '<strong>Vikash Mittal</strong>, Akhilesh K.S., Sandeep K. Goyal',
+        venue: 'Phys. Rev. A 105, 052219 (2022)',
+        venueUrl: 'https://journals.aps.org/pra/abstract/10.1103/PhysRevA.105.052219',
+        arxiv: 'arXiv:2202.12213',
+        arxivUrl: 'https://arxiv.org/abs/2202.12213',
+        bibtex: `@article{mittal2022majorana,\n  author  = {Mittal, Vikash and Akhilesh, K. S. and Goyal, Sandeep K.},\n  title   = {Geometric decomposition of geodesics and null phase curves using Majorana star representation},\n  journal = {Phys. Rev. A},\n  volume  = {105},\n  pages   = {052219},\n  year    = {2022}\n}`
+      },
+      {
+        year: 2021,
+        icon: 'nonherm',
+        title: 'Persistence of topological phases in non-Hermitian quantum walks',
+        authors: '<strong>Vikash Mittal</strong>, Aswathy Raj, Sanjib Dey, Sandeep K. Goyal',
+        venue: 'Scientific Reports 11, 10262 (2021)',
+        venueUrl: 'https://www.nature.com/articles/s41598-021-89441-8',
+        arxiv: 'arXiv:2007.15500',
+        arxivUrl: 'https://arxiv.org/abs/2007.15500',
+        bibtex: `@article{mittal2021nonhermitian,\n  author  = {Mittal, Vikash and Raj, Aswathy and Dey, Sanjib and Goyal, Sandeep K.},\n  title   = {Persistence of topological phases in non-Hermitian quantum walks},\n  journal = {Scientific Reports},\n  volume  = {11},\n  pages   = {10262},\n  year    = {2021}\n}`
+      },
+    ];
+
+    const activitiesData = [
+      // 16 Presentations
+      { type: 'talks', badge: 'Oral', title: 'Discrete-time quantum walk of locally interacting walkers', event: '26th European Conference on Few-Body Problems in Physics (EFB26)', url: 'https://indico.cern.ch/event/1441702/overview', loc: 'Prague, Czech Republic', date: 'Aug 17–21, 2026' },
+      { type: 'talks', badge: 'Poster', title: 'Discrete-time quantum walk of locally interacting walkers', event: '17th KCIK-ICTQT Symposium on Quantum Information', url: 'https://kcik.ug.edu.pl/symposia/17th-kcik-ictqt-symposium-on-quantum-information/', loc: 'Sopot, Poland', date: 'May 13–15, 2026' },
+      { type: 'talks', badge: 'Oral', title: 'Does a quantum walker have quantum magic?', event: 'Annual Meeting of the Physical Society of Taiwan – 2026', url: 'https://tps2026.conf.tw/site/page.aspx?pid=901&sid=1655&lang=en', loc: 'NCCU, Chiayi, Taiwan', date: 'Jan 13–15, 2026' },
+      { type: 'talks', badge: 'Poster', title: 'Does a quantum walker have quantum magic?', event: 'SQAI-NCTS Workshop on Quantum Technologies and Machine Learning', url: 'https://nctstg41.github.io/SQAI-NCTS-2025/#', loc: 'NTU, Taiwan', date: 'Aug 24–29, 2025' },
+      { type: 'talks', badge: 'Oral', title: 'Quantum Walk and its wonders', event: 'International Quantum Adventure Club', url: '', loc: 'NTHU, Taiwan', date: 'May 22, 2025' },
+      { type: 'talks', badge: 'Oral', title: 'Inhomogeneous Quantum Walks', event: 'Quantum Trajectories', url: 'https://www.icts.res.in/program/qt', loc: 'ICTS, Bangalore, India', date: 'Jan 20 – Feb 07, 2025' },
+      { type: 'talks', badge: 'Poster', title: 'Revising A Classical Game Theory Paradox with Quantum Walks', event: 'Annual Meeting of the Physical Society of Taiwan – 2025', url: 'https://tps2025.conf.tw/site/page.aspx?pid=901&sid=1600&lang=en', loc: 'NSYSU, Kaohsiung, Taiwan', date: 'Jan 14–16, 2025' },
+      { type: 'talks', badge: 'Oral', title: 'Stability of topological solitons (edge states) in SSH under non-Hermitian deformations', event: 'SQAI-NCTS Workshop on Tensor Network and Quantum Embedding', url: 'https://coi-sqai.github.io/SQAI_NCTS_workshop/', loc: 'University of Tokyo, Japan', date: 'Mar 25–29, 2024' },
+      { type: 'talks', badge: 'Oral', title: 'Non-Hermitian Quantum Walk and SSH', event: 'Annual Meeting of the Physical Society of Taiwan – 2024', url: 'https://tps2024.conf.tw/site/page.aspx?pid=901&sid=1538&lang=en', loc: 'NCU, Taoyuan, Taiwan', date: 'Jan 24–26, 2024' },
+      { type: 'talks', badge: 'Oral', title: 'Deterministic generation of hybrid entangled states using quantum walks', event: '10th International Workshop of Quantum Simulation and Quantum Walks (QSQW) – 2023', url: 'https://sites.google.com/view/qsqw2023', loc: 'University of Tsukuba, Japan', date: 'Nov 10–12, 2023' },
+      { type: 'talks', badge: 'Invited', title: 'Geometric decomposition of geodesics and null-phase curves using Majorana star representation', event: '4th International Conference on Quantum Information and Quantum Technology (QIQT) – 2023', url: 'https://qiqt2023.org/', loc: 'IISER Kolkata, India', date: 'May 08 – Jun 15, 2023' },
+      { type: 'talks', badge: 'Poster', title: 'Geometric decomposition of geodesics and null-phase curves using Majorana star representation', event: 'Young Quantum 2023', url: 'https://www.hri.res.in/~confqic/youqu23/index.html', loc: 'HRI, Allahabad, India', date: 'Feb 15–18, 2023' },
+      { type: 'talks', badge: 'Oral', title: 'Geometric decomposition of geodesics and null-phase curves using Majorana star representation', event: 'APS March Meeting 2022', url: 'https://march.aps.org/', loc: 'Chicago, United States', date: 'Mar 14–18, 2022' },
+      { type: 'talks', badge: 'Poster', title: 'Persistence of topological phases in non-Hermitian quantum walks', event: 'Non-Hermitian Physics – 2021', url: 'https://www.icts.res.in/program/nhp2021', loc: 'ICTS, Bangalore, India', date: 'Mar 22–26, 2021' },
+      { type: 'talks', badge: 'Oral', title: 'Persistence of topological phases in non-Hermitian quantum walks', event: 'APS March Meeting 2021', url: 'https://march.aps.org/', loc: 'Online', date: 'Mar 15–19, 2021' },
+      { type: 'talks', badge: 'Poster', title: 'Geometric phases for Mixed States', event: 'Quantum Foundations, Technology and Applications (QFTA) – 2019', url: 'http://210.212.36.85/QFTA19/#homeNone', loc: 'IISER Mohali, India', date: 'Oct 17–21, 2019' },
+
+      // 6 Teaching Assistant Courses
+      { type: 'teaching', badge: 'TA', title: 'PHY401 – Nuclear Physics Lab', event: 'IISER Mohali', url: '', loc: '4th Year, Physics Major BS-MS', date: 'IISER Mohali' },
+      { type: 'teaching', badge: 'TA', title: 'PHY312 – Advanced Electronics and Instrumentation Lab', event: 'IISER Mohali', url: '', loc: '3rd Year, Physics Major BS-MS', date: 'IISER Mohali' },
+      { type: 'teaching', badge: 'TA', title: 'IDC102 – Hands-on Electronics', event: 'IISER Mohali', url: '', loc: '1st Year, BS-MS', date: 'IISER Mohali' },
+      { type: 'teaching', badge: 'TA', title: 'PHY305 – Atomic and Molecular Physics', event: 'IISER Mohali', url: '', loc: '3rd Year, Physics Major BS-MS', date: 'IISER Mohali' },
+      { type: 'teaching', badge: 'TA', title: 'PHY111 – Mechanics Lab', event: 'IISER Mohali', url: '', loc: '1st Year, BS-MS', date: 'IISER Mohali' },
+      { type: 'teaching', badge: 'TA', title: 'PHY201 – Vibrations and Waves', event: 'IISER Mohali', url: '', loc: '2nd Year, BS-MS', date: 'IISER Mohali' },
+
+      // Outreach & Service
+      { type: 'outreach', badge: 'Referee', title: 'Journal Referee', event: 'Physical Review A, B, L, R · Quantum Reports', url: '', loc: 'Peer Review Service', date: 'Ongoing' },
+      { type: 'outreach', badge: 'Outreach', title: 'Mediator, CosmicZoom Virtual Exhibition', event: 'ICTS-TIFR, Bengaluru', url: 'https://www.cosmic-zoom.in/', loc: 'Bengaluru, India', date: 'Mar – Apr 2021' },
+      { type: 'outreach', badge: 'Outreach', title: 'Volunteer, DST Inspire Internship Science Camp', event: 'IISER Mohali', url: '', loc: 'Mohali, India', date: 'Jan 02–06, 2016' },
+      { type: 'outreach', badge: 'Outreach', title: 'Coordinator, Ishan Vikas Program (MHRD)', event: 'IISER Mohali', url: '', loc: 'Mohali, India', date: 'Jul 04–14, 2015' },
+      { type: 'outreach', badge: 'Outreach', title: 'Coordinator, 2nd Residential Internship Program for Child Scientists', event: 'IISER Mohali', url: '', loc: 'Mohali, India', date: 'Jun 22 – Jul 04, 2015' },
+      { type: 'outreach', badge: 'Community', title: 'Convener & Founding Member, Miles-IISER Mohali Running Club', event: 'IISER Mohali', url: '', loc: 'Mohali, India', date: '2018 – 2019' },
+      { type: 'outreach', badge: 'Service', title: 'Student Representative for Physics, SRC', event: 'Student Representative Council, IISER Mohali', url: '', loc: 'Mohali, India', date: '2015 – 2017' },
+    ];
+
+    const newsData = [
+      {
+        date: 'Dec 2026',
+        cat: 'General',
+        catStyle: 'bg-indigoTint text-indigoSlate',
+        textEn: 'Launched my new bilingual academic website (English &amp; हिन्दुस्तानी), hosted on GitHub Pages.',
+        textHi: 'GitHub Pages पर मेरी नई द्विभाषी शैक्षणिक वेबसाइट (अंग्रेज़ी और हिन्दुस्तानी) शुरू हुई।',
+        featured: true,
+      },
+      {
+        date: 'Aug 2026',
+        cat: 'Talk',
+        catStyle: 'bg-coralTint text-coral',
+        textEn: 'Delivered an oral presentation on discrete-time quantum walks of locally interacting walkers at <strong>EFB26</strong> in Prague, Czech Republic.',
+        textHi: 'प्राग में आयोजित <strong>EFB26</strong> सम्मेलन में मौखिक व्याख्यान प्रस्तुत किया।',
+        featured: true,
+      },
+      {
+        date: 'Mar 2026',
+        cat: 'Career',
+        catStyle: 'bg-tealTint text-tealDeep',
+        textEn: 'Joined the <strong>Institute of Physics, Polish Academy of Sciences (IFPAN)</strong> in Warsaw as adiunkt (Assistant Professor) with Prof. Tomasz Sowiński.',
+        textHi: 'प्रो. टोमाज़ सोविंस्की के साथ <strong>भौतिकी संस्थान, पोलिश विज्ञान अकादमी (IFPAN)</strong>, वारसॉ में एडियंक्ट के रूप में कार्यभार संभाला।',
+        featured: true,
+      },
+      {
+        date: 'Jan 2026',
+        cat: 'Publication',
+        catStyle: 'bg-amberTint text-saffron',
+        textEn: 'New papers published in <strong>Phys. Rev. A 113, 012435</strong> and <strong>Phys. Rev. Research 8, 013124</strong> on interacting walkers and quantum magic.',
+        textHi: '<strong>Phys. Rev. A</strong> और <strong>Phys. Rev. Research</strong> में दो नए शोध पत्र प्रकाशित हुए।',
+        featured: false,
+      },
+    ];
+
+    // ==================== NAVIGATION ====================
+    function navigate(route) {
+      const validRoutes = ['home', 'publications', 'activities', 'cv', 'news', 'contact'];
+      const targetRoute = validRoutes.includes(route) ? route : 'home';
+
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${targetRoute}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.route === targetRoute);
+      });
+      document.querySelectorAll('.mobile-nav-item').forEach(el => {
+        el.classList.toggle('bg-tealTint', el.dataset.route === targetRoute);
+        el.classList.toggle('text-tealDeep', el.dataset.route === targetRoute);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.location.hash !== `#${targetRoute}`) {
+        history.replaceState(null, '', `#${targetRoute}`);
+      }
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobileMenu');
+      const isOpen = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isOpen);
+      document.getElementById('menuIconOpen').classList.toggle('hidden', isOpen);
+      document.getElementById('menuIconClose').classList.toggle('hidden', !isOpen);
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(isOpen));
+    }
+
+    // ==================== LANGUAGE SWITCHER ====================
+    function setLanguage(lang) {
+      currentLang = lang;
+      const enBtn = document.getElementById('langEnBtn');
+      const hiBtn = document.getElementById('langHiBtn');
+      if (lang === 'en') {
+        enBtn.className = 'px-2.5 py-1 rounded-full transition-colors bg-tealDeep text-paper font-sans';
+        hiBtn.className = 'px-2.5 py-1 rounded-full transition-colors text-muted hover:text-ink font-devanagari';
+      } else {
+        hiBtn.className = 'px-2.5 py-1 rounded-full transition-colors bg-tealDeep text-paper font-devanagari';
+        enBtn.className = 'px-2.5 py-1 rounded-full transition-colors text-muted hover:text-ink font-sans';
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      const d = i18n[currentLang];
+      document.getElementById('navBrandName').textContent = d.brand;
+      document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(el => {
+        if (d.nav[el.dataset.route]) el.textContent = d.nav[el.dataset.route];
+      });
+
+      // Home
+      document.getElementById('homeName').textContent = d.homeName;
+      document.getElementById('homeSubName').textContent = d.homeSubName;
+      document.getElementById('homeRole').innerHTML = d.homeRole;
+      document.getElementById('homeBio').innerHTML = d.homeBio;
+      document.getElementById('homeInterestsLabel').textContent = d.homeInterestsLabel;
+      document.getElementById('homeContactBtn').textContent = d.homeContactBtn;
+      document.getElementById('homeThemesHeading').innerHTML = d.homeThemesHeading;
+      document.getElementById('homeThemesLink').textContent = d.homeThemesLink;
+      document.getElementById('theme1Title').textContent = d.theme1Title;
+      document.getElementById('theme1Desc').textContent = d.theme1Desc;
+      document.getElementById('theme2Title').textContent = d.theme2Title;
+      document.getElementById('theme2Desc').textContent = d.theme2Desc;
+      document.getElementById('theme3Title').textContent = d.theme3Title;
+      document.getElementById('theme3Desc').textContent = d.theme3Desc;
+      document.getElementById('homeNewsHeading').innerHTML = d.homeNewsHeading;
+      document.getElementById('homeNewsAllLink').textContent = d.homeNewsAllLink;
+
+      const interestStyles = [
+        'bg-tealTint text-tealDeep border-tealDeep/20',
+        'bg-coralTint text-coral border-coral/20',
+        'bg-indigoTint text-indigoSlate border-indigoSlate/20',
+        'bg-amberTint text-saffron border-saffron/25',
+        'bg-sand text-ink border-rule',
+      ];
+      document.getElementById('homeInterestsList').innerHTML = d.interests.map((item, i) =>
+        `<span class="px-3 py-1 rounded-full border text-xs font-medium ${interestStyles[i % interestStyles.length]}">${item}</span>`
+      ).join('');
+
+      document.getElementById('homeNewsList').innerHTML = newsData.filter(n => n.featured).map(n => `
+        <article class="ed-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="px-2.5 py-0.5 rounded-full font-medium ${n.catStyle}">${n.cat}</span>
+            <span class="text-muted"><i class="fa-regular fa-calendar mr-1 opacity-75"></i>${n.date}</span>
+          </div>
+          <p class="text-[13.5px] text-ink/90 leading-relaxed">${currentLang === 'en' ? n.textEn : n.textHi}</p>
+        </article>
+      `).join('');
+
+      // Publications
+      document.getElementById('pubEyebrow').textContent = d.pubEyebrow;
+      document.getElementById('pubTitle').innerHTML = d.pubTitle;
+      document.getElementById('pubSubtitle').textContent = d.pubSubtitle;
+      renderPubFilters();
+      renderPublications();
+
+      // Activities
+      document.getElementById('actEyebrow').textContent = d.actEyebrow;
+      document.getElementById('actTitle').innerHTML = d.actTitle;
+      document.getElementById('actSubtitle').textContent = d.actSubtitle;
+      document.getElementById('statPresLabel').textContent = d.statPresLabel;
+      document.getElementById('statTaLabel').textContent = d.statTaLabel;
+      document.getElementById('statAwardLabel').textContent = d.statAwardLabel;
+      document.getElementById('statOutreachLabel').textContent = d.statOutreachLabel;
+      renderActTabs();
+      renderActivities();
+
+      // CV
+      document.getElementById('cvEyebrow').textContent = d.cvEyebrow;
+      document.getElementById('cvTitle').innerHTML = d.cvTitle;
+      document.getElementById('cvDownloadBtn').textContent = d.cvDownloadBtn;
+      renderCV();
+
+      // News
+      document.getElementById('newsEyebrow').textContent = d.newsEyebrow;
+      document.getElementById('newsTitle').innerHTML = d.newsTitle;
+      document.getElementById('newsSubtitle').textContent = d.newsSubtitle;
+      document.getElementById('newsArchive').innerHTML = newsData.map(n => `
+        <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+          <div class="flex items-center gap-2.5 sm:w-48 shrink-0">
+            <span class="font-mono text-xs text-muted w-20"><i class="fa-regular fa-calendar mr-1 opacity-70"></i>${n.date}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-medium ${n.catStyle}">${n.cat}</span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed flex-1">${currentLang === 'en' ? n.textEn : n.textHi}</p>
+        </div>
+      `).join('');
+
+      // Contact
+      document.getElementById('contactEyebrow').textContent = d.contactEyebrow;
+      document.getElementById('contactTitle').innerHTML = d.contactTitle;
+      document.getElementById('contactSubtitle').textContent = d.contactSubtitle;
+      document.getElementById('contactOfficeHeading').textContent = d.contactOfficeHeading;
+      document.getElementById('contactProfilesHeading').textContent = d.contactProfilesHeading;
+      document.getElementById('contactCollabHeading').textContent = d.contactCollabHeading;
+      document.getElementById('contactCollabText').textContent = d.contactCollabText;
+      document.getElementById('contactFormTitle').textContent = d.contactFormTitle;
+      document.getElementById('contactFormSubtitle').textContent = d.contactFormSubtitle;
+      document.getElementById('contactConfirmTitle').textContent = d.contactConfirmTitle;
+      document.getElementById('contactConfirmBody').textContent = d.contactConfirmBody;
+      document.getElementById('contactSendAnother').textContent = d.contactSendAnother;
+      document.getElementById('labelName').textContent = d.labelName;
+      document.getElementById('labelAffiliation').textContent = d.labelAffiliation;
+      document.getElementById('labelTopic').textContent = d.labelTopic;
+      document.getElementById('labelMessage').textContent = d.labelMessage;
+      document.getElementById('contactFormBtn').textContent = d.contactFormBtn;
+
+      // Footer
+      document.getElementById('footerCopy').textContent = d.footerCopy;
+    }
+
+    // ==================== PUBLICATIONS ====================
+    function setPubYear(y) {
+      pubYearFilter = y;
+      renderPubFilters();
+      renderPublications();
+    }
+
+    function renderPubFilters() {
+      const years = ['all', 2026, 2025, 2024, 2022, 2021];
+      document.getElementById('pubFilters').innerHTML = years.map(y => `
+        <button onclick="setPubYear('${y}')" class="px-3 py-1.5 rounded-full text-xs font-mono border transition-colors ${
+          String(pubYearFilter) === String(y)
+            ? 'bg-tealDeep text-paper border-tealDeep'
+            : 'bg-surface text-muted border-rule hover:border-tealDeep hover:text-ink'
+        }">${y === 'all' ? (currentLang === 'en' ? 'All (9)' : 'सभी (9)') : y}</button>
+      `).join('');
+    }
+
+    function renderPublications() {
+      const q = (document.getElementById('pubSearch')?.value || '').trim().toLowerCase();
+      const filtered = publicationsData.filter(p => {
+        const matchYear = pubYearFilter === 'all' || String(p.year) === String(pubYearFilter);
+        const matchQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.authors.toLowerCase().includes(q) ||
+          p.venue.toLowerCase().includes(q) ||
+          p.arxiv.toLowerCase().includes(q);
+        return matchYear && matchQuery;
+      });
+
+      document.getElementById('pubCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'paper' : 'papers'}`;
+      if (!filtered.length) {
+        document.getElementById('pubList').innerHTML = `<div class="rounded-2xl border border-dashed border-rule p-10 text-center text-sm text-muted">No publications match your current filter.</div>`;
+        return;
+      }
+
+      const years = [...new Set(filtered.map(p => p.year))].sort((a, b) => b - a);
+      document.getElementById('pubList').innerHTML = years.map(year => {
+        const items = filtered.filter(p => p.year === year);
+        return `
+          <div class="grid md:grid-cols-[76px_1fr] gap-4 md:gap-7 items-start">
+            <div class="font-serif text-3xl font-semibold text-tealDeep leading-none md:sticky md:top-24 pt-1">${year}</div>
+            <div class="space-y-4">
+              ${items.map(p => `
+                <article class="ed-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
+                  <div class="diagram-bg w-24 h-18 sm:w-28 sm:h-20 rounded-xl border border-rule shrink-0 p-2 flex items-center justify-center">
+                    ${getPaperSvg(p.icon)}
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-2">
+                    <h3 class="font-serif text-[17.5px] sm:text-[18.5px] font-semibold text-ink leading-snug">
+                      <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-tealDeep transition-colors">${p.title}</a>
+                    </h3>
+                    <p class="text-sm text-muted">${p.authors}</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                      <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-sand border border-rule text-ink hover:border-tealDeep hover:text-tealDeep transition-colors">
+                        <i class="fa-solid fa-book-open text-[10px] text-tealDeep"></i>
+                        <span>${p.venue}</span>
+                      </a>
+                      <a href="${p.arxivUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-indigoTint border border-indigoSlate/25 text-indigoSlate hover:bg-indigoSlate hover:text-paper transition-colors">
+                        <i class="ai ai-arxiv text-xs"></i>
+                        <span>${p.arxiv}</span>
+                      </a>
+                      <button onclick='openBibtexModal(${JSON.stringify(p.bibtex)})' class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors sm:ml-auto">
+                        <i class="fa-solid fa-quote-left text-[10px]"></i>
+                        <span>${t('copyBibtex')}</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBibtexModal(bib) {
+      activeBibtex = bib;
+      document.getElementById('bibtexContent').textContent = bib;
+      const modal = document.getElementById('bibtexModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBibtexModal() {
+      const modal = document.getElementById('bibtexModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== ACADEMIC ACTIVITIES ====================
+    function setActTab(tab) {
+      actTab = tab;
+      renderActTabs();
+      renderActivities();
+    }
+
+    function renderActTabs() {
+      const tabs = i18n[currentLang].actTabs;
+      document.getElementById('actTabs').innerHTML = Object.entries(tabs).map(([key, label]) => `
+        <button onclick="setActTab('${key}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+          actTab === key ? 'bg-tealDeep text-paper border-tealDeep' : 'bg-surface text-muted border-rule hover:border-tealDeep hover:text-ink'
+        }">${label}</button>
+      `).join('');
+    }
+
+    function getActIcon(badge) {
+      if (badge === 'Oral') return `<span class="w-10 h-10 rounded-full bg-coralTint text-coral flex items-center justify-center shrink-0" title="Oral Presentation"><i class="fa-solid fa-person-chalkboard"></i></span>`;
+      if (badge === 'Invited') return `<span class="w-10 h-10 rounded-full bg-amberTint text-saffron flex items-center justify-center shrink-0" title="Invited Talk"><i class="fa-solid fa-award"></i></span>`;
+      if (badge === 'Poster') return `<span class="w-10 h-10 rounded-full bg-indigoTint text-indigoSlate flex items-center justify-center shrink-0" title="Poster Presentation"><i class="fa-regular fa-image"></i></span>`;
+      if (badge === 'TA') return `<span class="w-10 h-10 rounded-full bg-tealTint text-tealDeep flex items-center justify-center shrink-0" title="Teaching Assistant"><i class="fa-solid fa-graduation-cap"></i></span>`;
+      if (badge === 'Referee') return `<span class="w-10 h-10 rounded-full bg-indigoTint text-indigoSlate flex items-center justify-center shrink-0" title="Peer Review"><i class="fa-solid fa-book-open"></i></span>`;
+      if (badge === 'Outreach') return `<span class="w-10 h-10 rounded-full bg-tealTint text-tealDeep flex items-center justify-center shrink-0" title="Science Outreach"><i class="fa-solid fa-seedling"></i></span>`;
+      return `<span class="w-10 h-10 rounded-full bg-sand text-ink flex items-center justify-center shrink-0"><i class="fa-solid fa-users"></i></span>`;
+    }
+
+    function renderActivities() {
+      const filtered = activitiesData.filter(a => actTab === 'all' || a.type === actTab);
+      const badgeStyles = {
+        Oral: 'bg-coralTint text-coral border-coral/25',
+        Invited: 'bg-amberTint text-saffron border-saffron/30',
+        Poster: 'bg-indigoTint text-indigoSlate border-indigoSlate/25',
+        TA: 'bg-tealTint text-tealDeep border-tealDeep/25',
+        Referee: 'bg-indigoTint text-indigoSlate border-indigoSlate/25',
+        Outreach: 'bg-tealTint text-tealDeep border-tealDeep/25',
+        Community: 'bg-sand text-muted border-rule',
+        Service: 'bg-sand text-muted border-rule',
+      };
+
+      document.getElementById('actList').innerHTML = filtered.map(a => `
+        <article class="ed-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div class="flex items-start gap-3.5">
+            ${getActIcon(a.badge)}
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[10.5px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border font-medium ${badgeStyles[a.badge] || 'bg-sand text-ink border-rule'}">${a.badge}</span>
+                <span class="font-mono text-xs text-muted"><i class="fa-regular fa-calendar mr-1 opacity-75"></i>${a.date}</span>
+              </div>
+              <h3 class="font-serif text-[16.5px] sm:text-[17px] font-semibold text-ink leading-snug">${a.title}</h3>
+              <p class="text-sm text-muted">
+                ${a.url ? `<a href="${a.url}" target="_blank" rel="noopener noreferrer" class="text-tealDeep hover:underline">${a.event}</a>` : a.event}
+              </p>
+            </div>
+          </div>
+          <div class="text-xs font-mono text-muted shrink-0 bg-paper border border-rule rounded-lg px-2.5 py-1.5 self-start sm:self-center">
+            <i class="fa-solid fa-location-dot text-coral/80 mr-1"></i>${a.loc}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==================== CV (NO REFERENCES / REFEREES) ====================
+    function renderCV() {
+      document.getElementById('cvContent').innerHTML = `
+        <div class="space-y-4">
+          <h2 class="font-serif text-2xl font-semibold text-tealDeep border-b border-rule pb-2">
+            <i class="fa-solid fa-briefcase text-coral mr-2 text-lg"></i>Research Experience
+          </h2>
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">adiunkt (Assistant Professor)</div>
+                <div class="text-sm text-muted"><a href="https://theory.ifpan.edu.pl/" target="_blank" rel="noopener noreferrer" class="text-tealDeep hover:underline">Institute of Physics, Polish Academy of Sciences (IFPAN)</a>, Warsaw, Poland · Supervisor: Prof. Tomasz Sowiński</div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Mar 2026 – present</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">NSTC Research Fellow</div>
+                <div class="text-sm text-muted"><a href="https://www.ncu.edu.tw/?Lang=en" target="_blank" rel="noopener noreferrer" class="text-tealDeep hover:underline">National Central University</a>, Taiwan · Supervisor: Prof. Wen-Te Liao</div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Nov 2025 – Feb 2026</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">Postdoctoral Research Fellow</div>
+                <div class="text-sm text-muted"><a href="https://nthu-en.site.nthu.edu.tw/" target="_blank" rel="noopener noreferrer" class="text-tealDeep hover:underline">National Tsing Hua University</a>, Taiwan · Supervisor: Prof. Yi-Ping Huang</div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Aug 2023 – Oct 2025</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">Research Associate</div>
+                <div class="text-sm text-muted"><a href="https://www.iisermohali.ac.in/" target="_blank" rel="noopener noreferrer" class="text-tealDeep hover:underline">IISER Mohali</a>, India · Supervisors: Dr. Sandeep K. Goyal &amp; Prof. K. P. Singh</div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Oct 2022 – Aug 2023</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">Summer Project Student</div>
+                <div class="text-sm text-muted">IISER Mohali, India · Supervisor: Prof. Arvind · <em>Logic of quantum mechanics</em></div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">May – Jul 2015</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="font-serif text-2xl font-semibold text-tealDeep border-b border-rule pb-2">
+            <i class="fa-solid fa-graduation-cap text-indigoSlate mr-2 text-lg"></i>Education
+          </h2>
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">Ph.D. in Physics</div>
+                <div class="text-sm text-muted">Indian Institute of Science Education &amp; Research (IISER) Mohali, India</div>
+                <div class="text-sm text-ink/80 italic">Thesis: Geometric phase and its applications: topological phases, quantum walks and non-inertial quantum systems</div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Oct 2016 – Aug 2022</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">M.S. (Physics Major)</div>
+                <div class="text-sm text-muted">Indian Institute of Science Education &amp; Research (IISER) Mohali, India</div>
+                <div class="text-sm text-ink/80 italic">Thesis: Rabi Oscillations beyond rotating wave approximation (RWA)</div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Jul 2014 – Jun 2016</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-ink">B.Sc.(H) Physics</div>
+                <div class="text-sm text-muted">Hansraj College, University of Delhi, India · <em>Percentage: 88%</em></div>
+              </div>
+              <div class="font-mono text-xs text-muted shrink-0">Jul 2011 – Jun 2014</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-3">
+            <h2 class="font-serif text-xl font-semibold text-tealDeep">
+              <i class="fa-solid fa-award text-saffron mr-2"></i>Awards &amp; Fellowships
+            </h2>
+            <ul class="text-sm text-ink/90 space-y-2 list-disc list-inside">
+              <li>AIR 102 in <strong>CSIR-JRF</strong> (Council of Scientific and Industrial Research), June 2014.</li>
+              <li>Rank 153 (95.46 percentile) in <strong>JEST</strong> for PhD, 2014.</li>
+              <li>AIR 513 in <strong>JAM</strong> (Joint Admission Test for Masters), 2014.</li>
+              <li>Top 10% in Part A of <strong>NGPE</strong> (National Graduate Physics Examination), 2014.</li>
+            </ul>
+          </div>
+          <div class="ed-card rounded-2xl p-5 sm:p-6 space-y-3">
+            <h2 class="font-serif text-xl font-semibold text-tealDeep">
+              <i class="fa-solid fa-code text-indigoSlate mr-2"></i>Computational Skills &amp; Service
+            </h2>
+            <p class="text-sm text-ink/90"><strong>Languages:</strong> Julia, MATLAB, Mathematica</p>
+            <p class="text-sm text-ink/90"><strong>Operating Systems:</strong> Linux (Mint &amp; Ubuntu), Windows</p>
+            <p class="text-sm text-ink/90"><strong>Referee:</strong> Physical Review A, B, L, R, Quantum Reports</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== CONTACT FORM (PRIVACY-SAFE, SINGLE HANDLER) ====================
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactForm').classList.add('hidden');
+      document.getElementById('contactConfirmation').classList.remove('hidden');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contactForm').reset();
+      document.getElementById('contactConfirmation').classList.add('hidden');
+      document.getElementById('contactForm').classList.remove('hidden');
+    }
+
+    // ==================== UTILITIES ====================
+    function copyText(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      const hash = (window.location.hash || '#home').replace('#', '');
+      navigate(hash);
+    });
+  </script>
+</body>
+</html>
