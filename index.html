@@ -618,16 +618,14 @@
 
         </div>
 
-        <!-- Right Column: Privacy-Safe Quick Message Form -->
-        <!-- Note: To receive messages live on GitHub Pages, set action="https://formspree.io/f/YOUR_FORM_ID" method="POST" -->
+        <!-- Right Column: Formspree Quick Message Form -->
         <div class="ed-card rounded-2xl p-6 sm:p-8 space-y-5">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-full bg-amberTint text-saffron flex items-center justify-center shrink-0">
               <i class="fa-solid fa-comment-dots text-base"></i>
             </span>
             <div>
-              <h2 id="contactFormTitle" class="font-serif text-xl font-semibold text-ink">Send a Quick Message</h2>
-              <p id="contactFormSubtitle" class="text-xs text-muted">Direct email addresses are intentionally omitted for privacy.</p>
+              <h2 id="contactFormTitle" class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug">Looking to collaborate, or an old friend stopping by? Say hi! 🙂</h2>
             </div>
           </div>
 
@@ -638,7 +636,7 @@
               <span id="contactConfirmTitle">Thank you — your message has been received!</span>
             </div>
             <p id="contactConfirmBody" class="text-xs text-ink/80 leading-relaxed">
-              Your note has been recorded in this preview. Once connected to a Formspree endpoint on GitHub Pages, submissions will be delivered securely without exposing any email address.
+              Your message was submitted successfully. I will reply to the email address you provided.
             </p>
             <button type="button" onclick="resetContactForm()" class="mt-1 inline-flex items-center gap-1.5 text-xs font-mono font-medium text-tealDeep underline hover:text-coral transition-colors">
               <i class="fa-solid fa-rotate-left text-[10px]"></i>
@@ -646,14 +644,22 @@
             </button>
           </div>
 
+          <p id="contactFormSetupNotice" class="rounded-xl bg-amberTint border border-saffron/25 p-3 text-xs leading-relaxed text-ink" role="status" aria-live="polite">
+            The contact form is not connected yet. It will be available after the Formspree endpoint is configured.
+          </p>
+
           <form id="contactForm" onsubmit="handleContactSubmit(event)" class="grid sm:grid-cols-2 gap-4">
             <div class="space-y-1">
               <label for="cName" id="labelName" class="text-xs font-mono text-muted">Name *</label>
               <input id="cName" name="name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors" />
             </div>
             <div class="space-y-1">
-              <label for="cAffiliation" id="labelAffiliation" class="text-xs font-mono text-muted">Email or Affiliation (optional)</label>
-              <input id="cAffiliation" name="affiliation" type="text" placeholder="Institution or contact" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors" />
+              <label for="cEmail" id="labelEmail" class="text-xs font-mono text-muted">Email *</label>
+              <input id="cEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors" />
+            </div>
+            <div class="sm:col-span-2 space-y-1">
+              <label for="cAffiliation" id="labelAffiliation" class="text-xs font-mono text-muted">Affiliation (optional)</label>
+              <input id="cAffiliation" name="affiliation" type="text" placeholder="Institution" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep transition-colors" />
             </div>
             <div class="sm:col-span-2 space-y-1">
               <label for="cTopic" id="labelTopic" class="text-xs font-mono text-muted">Topic</label>
@@ -667,8 +673,9 @@
               <label for="cMessage" id="labelMessage" class="text-xs font-mono text-muted">Message *</label>
               <textarea id="cMessage" name="message" rows="5" required placeholder="Write your message here…" class="w-full px-3.5 py-2.5 rounded-xl border border-rule bg-paper text-sm text-ink focus:outline-none focus:border-tealDeep resize-y transition-colors"></textarea>
             </div>
+            <div id="contactFormStatus" class="hidden sm:col-span-2 rounded-xl p-3 text-xs leading-relaxed" role="status" aria-live="polite"></div>
             <div class="sm:col-span-2 pt-1">
-              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealDeep text-paper text-sm font-medium hover:bg-coral transition-colors shadow-sm">
+              <button id="contactFormSubmitBtn" type="submit" disabled class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealDeep text-paper text-sm font-medium hover:bg-coral disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span id="contactFormBtn">Send Message</span>
               </button>
@@ -687,6 +694,9 @@
       <nav class="flex items-center gap-5 text-base" aria-label="Quick links">
         <a href="https://scholar.google.com/citations?user=Hz6Amv0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar" class="text-indigoSlate hover:text-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigoSlate">
           <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        </a>
+        <a href="https://x.com/quantumsapien" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter" class="text-ink hover:text-tealDeep transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-tealDeep">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
         </a>
         <a href="#contact" onclick="navigate('contact'); return false;" aria-label="Send a message" title="Send a message" class="text-tealDeep hover:text-coral transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-tealDeep">
           <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
@@ -808,13 +818,17 @@
         contactOfficeHeading: 'Institution & Address',
         contactCollabHeading: 'Research Collaborations',
         contactCollabText: 'I am always open to discussions and new collaborations in quantum walks, few-body dynamics, and disordered systems.',
-        contactFormTitle: 'Send a Quick Message',
-        contactFormSubtitle: 'Direct email addresses are intentionally omitted for privacy.',
+        contactFormTitle: 'Looking to collaborate, or an old friend stopping by? Say hi! 🙂',
+        contactSetupNotice: 'The contact form is not connected yet. It will be available after the Formspree endpoint is configured.',
+        contactEndpointInvalid: 'The contact form endpoint is invalid. Please check the Formspree URL in content.js.',
+        contactSubmitting: 'Sending your message…',
+        contactSubmitError: 'Your message could not be sent. Please try again later.',
         contactConfirmTitle: 'Thank you — your message has been received!',
-        contactConfirmBody: 'Your note has been recorded in this preview. Once connected to a Formspree endpoint on GitHub Pages, submissions will be delivered securely without exposing any email address.',
+        contactConfirmBody: 'Your message was submitted successfully. I will reply to the email address you provided.',
         contactSendAnother: 'Send another message',
         labelName: 'Name *',
-        labelAffiliation: 'Email or Affiliation (optional)',
+        labelEmail: 'Email *',
+        labelAffiliation: 'Affiliation (optional)',
         labelTopic: 'Topic',
         labelMessage: 'Message *',
         contactFormBtn: 'Send Message',
@@ -885,13 +899,17 @@
         contactOfficeHeading: 'संस्थान और पता',
         contactCollabHeading: 'शोध सहयोग',
         contactCollabText: 'मैं क्वांटम वॉक्स, फ़्यू-बॉडी गतिकी और डिसऑर्डर्ड सिस्टम में नई चर्चाओं व शोध सहयोग के लिए सदैव तत्पर हूँ।',
-        contactFormTitle: 'त्वरित संदेश भेजें',
-        contactFormSubtitle: 'गोपनीयता के लिए इस पृष्ठ पर ईमेल पते नहीं दिखाए गए हैं।',
+        contactFormTitle: 'शोध में साथ काम करना हो, या पुराने दोस्त हालचाल पूछने आए हों—नमस्ते कहिए! 🙂',
+        contactSetupNotice: 'संपर्क फ़ॉर्म अभी जुड़ा नहीं है। Formspree endpoint सेट करने के बाद यह उपलब्ध होगा।',
+        contactEndpointInvalid: 'संपर्क फ़ॉर्म का endpoint सही नहीं है। content.js में Formspree URL जाँचें।',
+        contactSubmitting: 'आपका संदेश भेजा जा रहा है…',
+        contactSubmitError: 'आपका संदेश नहीं भेजा जा सका। कृपया बाद में पुनः प्रयास करें।',
         contactConfirmTitle: 'धन्यवाद — आपका संदेश प्राप्त हो गया है!',
-        contactConfirmBody: 'इस प्रीव्यू में आपका संदेश दर्ज कर लिया गया है। GitHub Pages पर Formspree लिंक जोड़ने के बाद संदेश सीधे व सुरक्षित रूप से प्राप्त होंगे।',
+        contactConfirmBody: 'आपका संदेश सफलतापूर्वक भेज दिया गया है। मैं दिए गए ईमेल पते पर जवाब दूँगा।',
         contactSendAnother: 'एक और संदेश भेजें',
         labelName: 'नाम *',
-        labelAffiliation: 'ईमेल या संस्थान (वैकल्पिक)',
+        labelEmail: 'ईमेल *',
+        labelAffiliation: 'संस्थान (वैकल्पिक)',
         labelTopic: 'विषय',
         labelMessage: 'संदेश *',
         contactFormBtn: 'संदेश भेजें',
@@ -1290,15 +1308,16 @@
       document.getElementById('contactCollabHeading').textContent = d.contactCollabHeading;
       document.getElementById('contactCollabText').textContent = d.contactCollabText;
       document.getElementById('contactFormTitle').textContent = d.contactFormTitle;
-      document.getElementById('contactFormSubtitle').textContent = d.contactFormSubtitle;
       document.getElementById('contactConfirmTitle').textContent = d.contactConfirmTitle;
       document.getElementById('contactConfirmBody').textContent = d.contactConfirmBody;
       document.getElementById('contactSendAnother').textContent = d.contactSendAnother;
       document.getElementById('labelName').textContent = d.labelName;
+      document.getElementById('labelEmail').textContent = d.labelEmail;
       document.getElementById('labelAffiliation').textContent = d.labelAffiliation;
       document.getElementById('labelTopic').textContent = d.labelTopic;
       document.getElementById('labelMessage').textContent = d.labelMessage;
       document.getElementById('contactFormBtn').textContent = d.contactFormBtn;
+      updateContactFormAvailability();
 
       // Footer
       document.getElementById('footerCopy').textContent = d.footerCopy;
@@ -1779,17 +1798,76 @@
       `;
     }
 
-    // ==================== CONTACT FORM (PRIVACY-SAFE, SINGLE HANDLER) ====================
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      document.getElementById('contactForm').classList.add('hidden');
-      document.getElementById('contactConfirmation').classList.remove('hidden');
+    // ==================== CONTACT FORM ====================
+    function getContactFormEndpoint() {
+      const endpoint = String(window.siteContent.formspreeEndpoint || '').trim();
+      if (!endpoint) return '';
+      if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9_-]+\/?$/.test(endpoint)) {
+        console.error('The configured Formspree endpoint is invalid.');
+        return '';
+      }
+      return endpoint.replace(/\/$/, '');
+    }
+
+    function updateContactFormAvailability() {
+      const configuredEndpoint = String(window.siteContent.formspreeEndpoint || '').trim();
+      const endpoint = getContactFormEndpoint();
+      const submitButton = document.getElementById('contactFormSubmitBtn');
+      const setupNotice = document.getElementById('contactFormSetupNotice');
+      const isAvailable = Boolean(endpoint);
+
+      submitButton.disabled = !isAvailable;
+      setupNotice.classList.toggle('hidden', isAvailable);
+      if (!isAvailable) {
+        setupNotice.textContent = configuredEndpoint
+          ? t('contactEndpointInvalid')
+          : t('contactSetupNotice');
+      }
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      const endpoint = getContactFormEndpoint();
+      const form = document.getElementById('contactForm');
+      const submitButton = document.getElementById('contactFormSubmitBtn');
+      const status = document.getElementById('contactFormStatus');
+
+      if (!endpoint) {
+        status.textContent = t('contactSetupNotice');
+        status.className = 'sm:col-span-2 rounded-xl bg-amberTint p-3 text-xs leading-relaxed text-ink';
+        return;
+      }
+
+      submitButton.disabled = true;
+      status.textContent = t('contactSubmitting');
+      status.className = 'sm:col-span-2 rounded-xl bg-sand p-3 text-xs leading-relaxed text-muted';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        if (!response.ok) throw new Error(`Formspree returned HTTP ${response.status}.`);
+
+        status.className = 'hidden sm:col-span-2 rounded-xl p-3 text-xs leading-relaxed';
+        form.classList.add('hidden');
+        document.getElementById('contactConfirmation').classList.remove('hidden');
+      } catch (error) {
+        console.error('The contact form submission failed.', error);
+        status.textContent = t('contactSubmitError');
+        status.className = 'sm:col-span-2 rounded-xl bg-coralTint p-3 text-xs leading-relaxed text-coral';
+      } finally {
+        submitButton.disabled = false;
+      }
     }
 
     function resetContactForm() {
       document.getElementById('contactForm').reset();
       document.getElementById('contactConfirmation').classList.add('hidden');
       document.getElementById('contactForm').classList.remove('hidden');
+      const status = document.getElementById('contactFormStatus');
+      status.textContent = '';
+      status.className = 'hidden sm:col-span-2 rounded-xl p-3 text-xs leading-relaxed';
     }
 
     // ==================== UTILITIES ====================
