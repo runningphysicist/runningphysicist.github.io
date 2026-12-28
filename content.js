@@ -1,5 +1,7 @@
 // Edit activities, map places, news, CV data, and publication display extras here; bibliography is in publications.bib.
 window.siteContent = {
+  // Add your verified Formspree endpoint here (https://formspree.io/f/FORM_ID).
+  formspreeEndpoint: 'https://formspree.io/f/myejojkg',
   activityMapPlaces: [
     { id: 'prague', label: 'Prague, Czech Republic', lat: 50.0755, lng: 14.4378 },
     { id: 'sopot', label: 'Sopot, Poland', lat: 54.4418, lng: 18.5601 },
