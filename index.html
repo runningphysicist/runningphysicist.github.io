@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vikash Mittal — Institute of Physics, Polish Academy of Sciences</title>
 
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('site-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+        ? savedTheme
+        : prefersDark ? 'dark' : 'light';
+    } catch (error) {
+      console.error('Could not read the saved appearance preference.', error);
+    }
+  </script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+      },
+      startup: { typeset: false },
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
   <!-- Google Fonts: Source Serif 4, IBM Plex Sans, IBM Plex Mono, Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,20 +47,20 @@
       theme: {
         extend: {
           colors: {
-            paper: '#FBF9F5',
-            sand: '#F3EFE6',
-            surface: '#FFFFFF',
-            rule: '#E2DBD0',
-            ink: '#1F2421',
-            muted: '#5A625D',
-            tealDeep: '#146B70',
-            tealTint: '#E8F3F2',
-            coral: '#D15B34',
-            coralTint: '#FDEFE8',
-            saffron: '#D99226',
-            amberTint: '#FDF6E7',
-            indigoSlate: '#3B5B92',
-            indigoTint: '#EEF1F8',
+            paper: 'rgb(var(--paper) / <alpha-value>)',
+            sand: 'rgb(var(--sand) / <alpha-value>)',
+            surface: 'rgb(var(--surface) / <alpha-value>)',
+            rule: 'rgb(var(--rule) / <alpha-value>)',
+            ink: 'rgb(var(--ink) / <alpha-value>)',
+            muted: 'rgb(var(--muted) / <alpha-value>)',
+            tealDeep: 'rgb(var(--tealDeep) / <alpha-value>)',
+            tealTint: 'rgb(var(--tealTint) / <alpha-value>)',
+            coral: 'rgb(var(--coral) / <alpha-value>)',
+            coralTint: 'rgb(var(--coralTint) / <alpha-value>)',
+            saffron: 'rgb(var(--saffron) / <alpha-value>)',
+            amberTint: 'rgb(var(--amberTint) / <alpha-value>)',
+            indigoSlate: 'rgb(var(--indigoSlate) / <alpha-value>)',
+            indigoTint: 'rgb(var(--indigoTint) / <alpha-value>)',
           },
           fontFamily: {
             serif: ['"Source Serif 4"', 'Georgia', '"Noto Sans Devanagari"', 'serif'],
@@ -52,14 +74,48 @@
   </script>
 
   <style>
+    :root {
+      color-scheme: light;
+      --paper: 251 249 245;
+      --sand: 243 239 230;
+      --surface: 255 255 255;
+      --rule: 226 219 208;
+      --ink: 31 36 33;
+      --muted: 90 98 93;
+      --tealDeep: 20 107 112;
+      --tealTint: 232 243 242;
+      --coral: 209 91 52;
+      --coralTint: 253 239 232;
+      --saffron: 217 146 38;
+      --amberTint: 253 246 231;
+      --indigoSlate: 59 91 146;
+      --indigoTint: 238 241 248;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: 21 26 23;
+      --sand: 32 39 35;
+      --surface: 37 45 41;
+      --rule: 58 71 64;
+      --ink: 232 239 234;
+      --muted: 178 189 182;
+      --tealDeep: 112 198 190;
+      --tealTint: 35 59 55;
+      --coral: 240 138 103;
+      --coralTint: 64 43 37;
+      --saffron: 232 183 93;
+      --amberTint: 61 50 32;
+      --indigoSlate: 160 183 229;
+      --indigoTint: 41 51 72;
+    }
     html {
-      background-color: #FBF9F5;
-      color: #1F2421;
+      background-color: rgb(var(--paper));
+      color: rgb(var(--ink));
       scroll-behavior: smooth;
     }
     body {
-      background-color: #FBF9F5;
-      color: #1F2421;
+      background-color: rgb(var(--paper));
+      color: rgb(var(--ink));
       font-family: 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -85,22 +141,22 @@
       right: 0;
       bottom: -4px;
       height: 2px;
-      background-color: #146B70;
+      background-color: rgb(var(--tealDeep));
       border-radius: 9999px;
       transform: scaleX(0);
       transform-origin: center;
       transition: transform 0.2s ease;
     }
     .nav-item.active {
-      color: #146B70;
+      color: rgb(var(--tealDeep));
       font-weight: 600;
     }
     .nav-item.active::after {
       transform: scaleX(1);
     }
     .ed-card {
-      background-color: #FFFFFF;
-      border: 1px solid #E2DBD0;
+      background-color: rgb(var(--surface));
+      border: 1px solid rgb(var(--rule));
       transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
     .ed-card:hover {
@@ -108,7 +164,7 @@
       box-shadow: 0 10px 26px -14px rgba(31, 36, 33, 0.16);
     }
     .diagram-bg {
-      background-color: #F3EFE6;
+      background-color: rgb(var(--sand));
       background-image: radial-gradient(rgba(20, 107, 112, 0.15) 1px, transparent 1px);
       background-size: 14px 14px;
     }
@@ -135,6 +191,7 @@
       <!-- Desktop Navigation Tabs -->
       <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-muted" aria-label="Primary Navigation">
         <a href="#home" data-route="home" onclick="navigate('home'); return false;" class="nav-item hover:text-ink py-1">Home</a>
+        <a href="#research" data-route="research" onclick="navigate('research'); return false;" class="nav-item hover:text-ink py-1">Research</a>
         <a href="#publications" data-route="publications" onclick="navigate('publications'); return false;" class="nav-item hover:text-ink py-1">Publications</a>
         <a href="#activities" data-route="activities" onclick="navigate('activities'); return false;" class="nav-item hover:text-ink py-1">Activities</a>
         <a href="#cv" data-route="cv" onclick="navigate('cv'); return false;" class="nav-item hover:text-ink py-1">CV</a>
@@ -142,8 +199,16 @@
         <a href="#contact" data-route="contact" onclick="navigate('contact'); return false;" class="nav-item hover:text-ink py-1">Contact Me</a>
       </nav>
 
-      <!-- Language Switcher + Mobile Toggle -->
+      <!-- Appearance, Language, and Mobile Controls -->
       <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-full border border-rule bg-surface p-0.5 text-xs font-medium shadow-xs" role="group" aria-label="Color theme">
+          <button id="themeLightBtn" type="button" onclick="setTheme('light')" class="px-2.5 py-1 rounded-full transition-colors bg-tealDeep text-paper font-sans" aria-label="Light mode" title="Light mode" aria-pressed="true">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          </button>
+          <button id="themeDarkBtn" type="button" onclick="setTheme('dark')" class="px-2.5 py-1 rounded-full transition-colors text-muted hover:text-ink font-sans" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+        </div>
         <div class="inline-flex items-center rounded-full border border-rule bg-surface p-0.5 text-xs font-medium shadow-xs" role="group" aria-label="Language switcher">
           <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full transition-colors bg-tealDeep text-paper font-sans">
             EN
@@ -163,6 +228,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-rule bg-surface px-4 py-3 space-y-1 shadow-sm">
       <button data-route="home" onclick="navigate('home'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Home</button>
+      <button data-route="research" onclick="navigate('research'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Research</button>
       <button data-route="publications" onclick="navigate('publications'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Publications</button>
       <button data-route="activities" onclick="navigate('activities'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Activities</button>
       <button data-route="cv" onclick="navigate('cv'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">CV</button>
@@ -242,7 +308,7 @@
       </div>
 
       <!-- 3 Colorful Bespoke Inline SVG Physics Motif Cards -->
-      <div class="pt-8 border-t border-rule space-y-5">
+      <div id="researchThemeContent" class="hidden pt-8 border-t border-rule space-y-5">
         <div class="flex items-baseline justify-between gap-4">
           <h2 id="homeThemesHeading" class="font-serif text-2xl font-semibold text-ink">
             <i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>Research Themes
@@ -274,7 +340,7 @@
               </svg>
             </div>
             <div class="p-5 space-y-1.5">
-              <span class="font-mono text-[10.5px] uppercase tracking-wider text-tealDeep font-semibold">01 · Dynamics</span>
+              <span id="theme1Eyebrow" class="font-mono text-[10.5px] uppercase tracking-wider text-tealDeep font-semibold">01 · Dynamics</span>
               <h3 id="theme1Title" class="font-serif text-lg font-semibold text-ink">Quantum Walks</h3>
               <p id="theme1Desc" class="text-[13.5px] text-muted leading-relaxed">
                 Coined &amp; multi-component walkers, quantum magic, inhomogeneous coins, and hybrid entanglement generation.
@@ -297,7 +363,7 @@
               </svg>
             </div>
             <div class="p-5 space-y-1.5">
-              <span class="font-mono text-[10.5px] uppercase tracking-wider text-coral font-semibold">02 · Correlations</span>
+              <span id="theme2Eyebrow" class="font-mono text-[10.5px] uppercase tracking-wider text-coral font-semibold">02 · Correlations</span>
               <h3 id="theme2Title" class="font-serif text-lg font-semibold text-ink">Few-Body &amp; Tilted Lattices</h3>
               <p id="theme2Desc" class="text-[13.5px] text-muted leading-relaxed">
                 Locally interacting walkers, density-assisted tunneling of bosons, disorder, and multi-component fermions.
@@ -322,7 +388,7 @@
               </svg>
             </div>
             <div class="p-5 space-y-1.5">
-              <span class="font-mono text-[10.5px] uppercase tracking-wider text-indigoSlate font-semibold">03 · Geometry</span>
+              <span id="theme3Eyebrow" class="font-mono text-[10.5px] uppercase tracking-wider text-indigoSlate font-semibold">03 · Geometry</span>
               <h3 id="theme3Title" class="font-serif text-lg font-semibold text-ink">Geometric Phase &amp; Topology</h3>
               <p id="theme3Desc" class="text-[13.5px] text-muted leading-relaxed">
                 Majorana star representation, null phase curves, non-Hermitian topological phases, and cavity-QED effects.
@@ -337,7 +403,7 @@
               <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
-          <p id="themeSummaryText" class="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink/90"></p>
+          <div id="themeSummaryText" class="mt-4 text-sm leading-relaxed text-ink/90 space-y-4"></div>
         </section>
       </div>
 
@@ -355,7 +421,17 @@
       </div>
     </section>
 
-    <!-- ========== PAGE 2: PUBLICATIONS ========== -->
+    <!-- ========== PAGE 2: RESEARCH ========== -->
+    <section id="view-research" class="page-view space-y-7">
+      <div class="space-y-2 border-b border-rule pb-6">
+        <span id="researchEyebrow" class="text-[11px] font-mono uppercase tracking-widest text-coral font-semibold">Research Themes</span>
+        <h1 id="researchTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Research</h1>
+        <p id="researchSubtitle" class="text-sm text-muted max-w-2xl">Select a theme to explore its questions, methods, and related publications.</p>
+      </div>
+      <div id="researchThemeMount"></div>
+    </section>
+
+    <!-- ========== PAGE 3: PUBLICATIONS ========== -->
     <section id="view-publications" class="page-view space-y-7">
       <div class="space-y-2 border-b border-rule pb-6">
         <span class="text-[11px] font-mono uppercase tracking-widest text-coral font-semibold" id="pubEyebrow">Peer-Reviewed &amp; Preprints</span>
@@ -649,6 +725,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="content.js"></script>
+  <script src="research.js"></script>
   <script>
     // ==================== STATE ====================
     let currentLang = 'en';
@@ -659,6 +736,8 @@
     let activityMapMarkers = null;
     let activeBibtex = '';
     let activeThemeId = '';
+    let publicationsData = [];
+    let publicationsReady = Promise.resolve();
 
     // ==================== TRANSLATIONS ====================
     // EDIT VISIBLE WEBSITE TEXT HERE: update the matching en and hi entries together.
@@ -668,6 +747,7 @@
         brand: 'Vikash Mittal',
         nav: {
           home: 'Home',
+          research: 'Research',
           publications: 'Publications',
           activities: 'Activities',
           cv: 'CV',
@@ -680,20 +760,25 @@
         homeBio: 'I am a theoretical physicist working at the intersection of quantum information, quantum walks, and few-body dynamics. Before joining <a href="https://theory.ifpan.edu.pl/" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">IFPAN, Warsaw, Poland</a> (with Prof. Tomasz Sowiński) as an adiunkt in March 2026, I was an NSTC Research Fellow at <a href="https://www.ncu.edu.tw/?Lang=en" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">National Central University, Taiwan</a> and a Postdoctoral Research Fellow at <a href="https://phys.site.nthu.edu.tw/index.php?Lang=en" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">National Tsing Hua University, Taiwan</a>. I earned my Ph.D. and M.S. in Physics from <a href="https://www.iisermohali.ac.in/" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">IISER Mohali, India</a>, after completing my B.Sc.(H) in Physics at <a href="https://www.hansrajcollege.ac.in/" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">Hansraj College, University of Delhi, India</a>.',
         homeInterestsLabel: 'Research Interests',
         interests: ['Quantum Information', 'Quantum Walks', 'Dynamics of Few-Body Systems', 'Disordered Systems', 'Multi-Component Fermions'],
-        homeThemesHeading: '<i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>Research Themes',
-        homeThemesLink: 'Explore publications →',
-        themeSummaryPlaceholder: 'Add the full summary for this theme in content.js under researchThemes.',
+        researchEyebrow: 'Research Themes',
+        researchTitle: 'Research',
+        researchSubtitle: 'Select a theme to explore its questions, methods, and related publications.',
+        researchThemesHeading: '<i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>Research Themes',
+        researchThemesLink: 'Related publications →',
+        themeSummaryPlaceholder: 'A detailed summary for this theme will be added here.',
         closeThemeSummary: 'Close summary',
-        theme1Title: 'Quantum Walks',
-        theme1Desc: 'Coined & multi-component walkers, quantum magic, inhomogeneous coins, and hybrid entanglement generation.',
-        theme2Title: 'Few-Body & Tilted Lattices',
-        theme2Desc: 'Locally interacting walkers, density-assisted tunneling of bosons, disorder, and multi-component fermions.',
-        theme3Title: 'Geometric Phase & Topology',
-        theme3Desc: 'Majorana star representation, null phase curves, non-Hermitian topological phases, and cavity-QED effects.',
+        themeLightLabel: 'Light mode',
+        themeDarkLabel: 'Dark mode',
         homeNewsHeading: '<i class="fa-solid fa-bullhorn text-coral mr-2 text-lg"></i>Latest News &amp; Updates',
         homeNewsAllLink: 'All news →',
         pubEyebrow: 'Peer-Reviewed & Preprints',
         pubTitle: '<i class="fa-solid fa-book-open text-tealDeep mr-2 text-2xl"></i>Publications',
+        pubSubtitle: 'Journal articles and preprints, ordered from newest to oldest.',
+        allPapers: 'All',
+        paperSingular: 'paper',
+        paperPlural: 'papers',
+        noPubMatches: 'No publications match your current filter.',
+        publicationsLoadError: 'The bibliography could not be loaded. Please try again later.',
         // pubSubtitle: 'Complete list of journal articles and arXiv preprints ordered reverse chronologically, each paired with a schematic figure.',
         copyBibtex: 'BibTeX',
         actEyebrow: 'Talks, Teaching & Service',
@@ -740,6 +825,7 @@
         brand: 'विकास मित्तल',
         nav: {
           home: 'होम',
+          research: 'शोध',
           publications: 'प्रकाशन',
           activities: 'गतिविधियाँ',
           cv: 'सीवी',
@@ -752,20 +838,24 @@
         homeBio: 'मैं क्वांटम सूचना, क्वांटम वॉक्स और फ़्यू-बॉडी गतिकी के क्षेत्र में कार्यरत एक सैद्धांतिक भौतिकविद् हूँ। मार्च 2026 में प्रो. टोमाज़ सोविंस्की के साथ <a href="https://theory.ifpan.edu.pl/" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">IFPAN, वारसॉ, पोलैंड</a> में एडियंक्ट के रूप में जुड़ने से पहले, मैं <a href="https://www.ncu.edu.tw/?Lang=en" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">नेशनल सेंट्रल यूनिवर्सिटी, ताइवान</a> में NSTC रिसर्च फ़ेलो और <a href="https://phys.site.nthu.edu.tw/index.php?Lang=en" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">नेशनल त्सिंग हुआ यूनिवर्सिटी, ताइवान</a> में पोस्टडॉक्टरल रिसर्च फ़ेलो था। मैंने <a href="https://www.iisermohali.ac.in/" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">IISER मोहाली, भारत</a> से भौतिकी में Ph.D. और M.S. तथा <a href="https://www.hansrajcollege.ac.in/" target="_blank" rel="noopener noreferrer" class="text-tealDeep font-medium hover:underline">हंसराज कॉलेज, दिल्ली विश्वविद्यालय, भारत</a> से B.Sc.(H) किया है।',
         homeInterestsLabel: 'शोध क्षेत्र',
         interests: ['क्वांटम सूचना', 'क्वांटम वॉक्स', 'फ़्यू-बॉडी सिस्टम की गतिकी', 'डिसऑर्डर्ड सिस्टम', 'मल्टी-कंपोनेंट फ़र्मियन'],
-        homeThemesHeading: '<i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>शोध विषय',
-        homeThemesLink: 'सभी प्रकाशन देखें →',
-        themeSummaryPlaceholder: 'इस शोध विषय का पूरा सारांश content.js के researchThemes भाग में जोड़ें।',
+        researchEyebrow: 'शोध विषय',
+        researchTitle: 'शोध',
+        researchSubtitle: 'किसी विषय के प्रश्नों, विधियों और संबंधित प्रकाशनों को देखने के लिए चुनें।',
+        researchThemesHeading: '<i class="fa-solid fa-atom text-tealDeep mr-2 text-xl"></i>शोध विषय',
+        researchThemesLink: 'संबंधित प्रकाशन →',
+        themeSummaryPlaceholder: 'इस विषय का विस्तृत सारांश यहाँ जोड़ा जाएगा।',
         closeThemeSummary: 'सारांश बंद करें',
-        theme1Title: 'क्वांटम वॉक्स',
-        theme1Desc: 'क्वांटम मैजिक, असमान कॉइन्स, मल्टी-कंपोनेंट वॉकर और हाइब्रिड एंटैंगलमेंट निर्माण।',
-        theme2Title: 'फ़्यू-बॉडी और झुके हुए लैटिस',
-        theme2Desc: 'स्थानीय रूप से परस्पर क्रिया करने वाले वॉकर, बोसॉन टनलिंग और डिसऑर्डर गतिकी।',
-        theme3Title: 'ज्यामितीय फ़ेज़ और टोपोलॉजी',
-        theme3Desc: 'मेजराना स्टार प्रतिनिधित्व, नल फ़ेज़ कर्व्स, नॉन-हर्मिशियन टोपोलॉजिकल फ़ेज़ और कैविटी-QED।',
+        themeLightLabel: 'लाइट मोड',
+        themeDarkLabel: 'डार्क मोड',
         homeNewsHeading: '<i class="fa-solid fa-bullhorn text-coral mr-2 text-lg"></i>ताज़ा समाचार और अपडेट्स',
         homeNewsAllLink: 'सभी समाचार →',
         pubEyebrow: 'शोध पत्र एवं प्रीप्रिंट',
         pubTitle: '<i class="fa-solid fa-book-open text-tealDeep mr-2 text-2xl"></i>प्रकाशन',
+        allPapers: 'सभी',
+        paperSingular: 'शोध-पत्र',
+        paperPlural: 'शोध-पत्र',
+        noPubMatches: 'वर्तमान फ़िल्टर से कोई प्रकाशन नहीं मिला।',
+        publicationsLoadError: 'प्रकाशन सूची लोड नहीं हो सकी। कृपया बाद में पुनः प्रयास करें।',
         pubSubtitle: 'जर्नल लेखों और arXiv प्रीप्रिंट की उल्टे कालानुक्रमिक सूची, प्रत्येक के साथ प्रतीकात्मक चित्र।',
         copyBibtex: 'BibTeX',
         actEyebrow: 'व्याख्यान, शिक्षण और सेवा',
@@ -829,17 +919,201 @@
 
     // ==================== EDITABLE CONTENT ====================
     const {
-      researchThemes: researchThemesData,
       activityMapPlaces: activityMapPlacesData,
       cvTimeline: cvTimelineData,
-      publications: publicationsData,
+      publicationExtras: publicationExtrasData,
       activities: activitiesData,
       news: newsData,
     } = window.siteContent;
+    const researchThemesData = window.researchContent.themes;
+
+    function parseBibTeX(source) {
+      const entries = [];
+      let cursor = 0;
+      while (cursor < source.length) {
+        const start = source.indexOf('@', cursor);
+        if (start < 0) break;
+        const header = /^@([A-Za-z]+)\s*\{\s*([A-Za-z0-9_:+.-]+)\s*,/.exec(source.slice(start));
+        if (!header) {
+          cursor = start + 1;
+          continue;
+        }
+
+        const fieldsStart = start + header[0].length;
+        let depth = 1;
+        let quoted = false;
+        let escaped = false;
+        let end = fieldsStart;
+        for (; end < source.length; end += 1) {
+          const character = source[end];
+          if (escaped) {
+            escaped = false;
+            continue;
+          }
+          if (character === '\\') {
+            escaped = true;
+            continue;
+          }
+          if (character === '"') {
+            quoted = !quoted;
+            continue;
+          }
+          if (!quoted && character === '{') depth += 1;
+          if (!quoted && character === '}' && --depth === 0) break;
+        }
+        if (depth !== 0) throw new Error(`Unclosed BibTeX entry: ${header[2]}`);
+
+        const body = source.slice(fieldsStart, end);
+        const fields = {};
+        let index = 0;
+        while (index < body.length) {
+          while (index < body.length && /[\s,]/.test(body[index])) index += 1;
+          if (index >= body.length) break;
+          const fieldMatch = /^([A-Za-z][A-Za-z0-9_-]*)\s*=/.exec(body.slice(index));
+          if (!fieldMatch) throw new Error(`Invalid field in BibTeX entry: ${header[2]}`);
+          const fieldName = fieldMatch[1].toLowerCase();
+          index += fieldMatch[0].length;
+          while (/\s/.test(body[index] || '')) index += 1;
+
+          let value = '';
+          if (body[index] === '{') {
+            index += 1;
+            let valueDepth = 1;
+            const valueStart = index;
+            let valueEscaped = false;
+            for (; index < body.length; index += 1) {
+              const character = body[index];
+              if (valueEscaped) {
+                valueEscaped = false;
+                continue;
+              }
+              if (character === '\\') {
+                valueEscaped = true;
+                continue;
+              }
+              if (character === '{') valueDepth += 1;
+              if (character === '}' && --valueDepth === 0) break;
+            }
+            if (valueDepth !== 0) throw new Error(`Unclosed value for ${fieldName} in ${header[2]}`);
+            value = body.slice(valueStart, index);
+            index += 1;
+          } else if (body[index] === '"') {
+            index += 1;
+            const valueStart = index;
+            let valueEscaped = false;
+            for (; index < body.length; index += 1) {
+              if (valueEscaped) {
+                valueEscaped = false;
+              } else if (body[index] === '\\') {
+                valueEscaped = true;
+              } else if (body[index] === '"') {
+                break;
+              }
+            }
+            if (index >= body.length) throw new Error(`Unclosed quoted value for ${fieldName} in ${header[2]}`);
+            value = body.slice(valueStart, index);
+            index += 1;
+          } else {
+            const valueStart = index;
+            while (index < body.length && body[index] !== ',') index += 1;
+            value = body.slice(valueStart, index).trim();
+          }
+          fields[fieldName] = value.trim();
+        }
+
+        entries.push({
+          type: header[1].toLowerCase(),
+          key: header[2],
+          fields,
+          bibtex: source.slice(start, end + 1).trim(),
+        });
+        cursor = end + 1;
+      }
+      if (!entries.length) throw new Error('No BibTeX entries were found.');
+      return entries;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[character]);
+    }
+
+    function safeHref(value, allowSameOrigin = false) {
+      if (!value) return '';
+      const parsed = new URL(value, window.location.href);
+      const isWebUrl = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+      const isLocalUrl = allowSameOrigin && parsed.origin === window.location.origin;
+      if (!isWebUrl && !isLocalUrl) throw new Error(`Unsupported URL in publication data: ${value}`);
+      return escapeHtml(value);
+    }
+
+    function cleanBibValue(value) {
+      return value.replace(/[{}]/g, '').replace(/\\&/g, '&').trim();
+    }
+
+    function createPublication(entry) {
+      if (!/^[A-Za-z0-9_-]+$/.test(entry.key)) throw new Error(`Invalid BibTeX citation key: ${entry.key}`);
+      const fields = entry.fields;
+      const year = Number(fields.year);
+      if (!fields.title || !fields.author || !Number.isInteger(year) || year < 1) {
+        throw new Error(`BibTeX entry ${entry.key} needs a title, author, and valid year.`);
+      }
+      const title = cleanBibValue(fields.title);
+      const authorNames = fields.author.split(/\s+and\s+/i).map(cleanBibValue);
+      const authors = authorNames.map(author => author === 'Vikash Mittal'
+        ? `<strong>${escapeHtml(author)}</strong>`
+        : escapeHtml(author)).join(', ');
+      const eprint = cleanBibValue(fields.eprint || '');
+      const journal = cleanBibValue(fields.journal || fields.booktitle || '');
+      const isPreprint = eprint && (!journal || /^arxiv\b/i.test(journal));
+      const venue = isPreprint
+        ? `arXiv:${eprint} (${year})`
+        : `${journal}${fields.volume ? ` ${cleanBibValue(fields.volume)}` : ''}${fields.pages ? `, ${cleanBibValue(fields.pages)}` : ''}${journal ? ` (${year})` : `(${year})`}`;
+      const arxivUrl = eprint ? `https://arxiv.org/abs/${encodeURIComponent(eprint)}` : '';
+      const doiUrl = fields.doi ? `https://doi.org/${cleanBibValue(fields.doi).replace(/\s/g, '')}` : '';
+      const venueUrl = cleanBibValue(fields.url || '') ||
+        doiUrl ||
+        arxivUrl;
+      const extras = publicationExtrasData[entry.key] || {};
+      const pdfUrl = extras.pdfUrl || '';
+
+      return {
+        key: entry.key,
+        year,
+        icon: extras.icon || 'multicomp',
+        title,
+        authors,
+        venue,
+        venueUrl: safeHref(venueUrl),
+        pdfUrl: safeHref(pdfUrl, true),
+        arxiv: eprint ? `arXiv:${eprint}` : '',
+        arxivUrl,
+        bibtex: entry.bibtex,
+      };
+    }
+
+    async function loadPublications() {
+      try {
+        const response = await fetch('publications.bib');
+        if (!response.ok) throw new Error(`Could not load publications.bib (${response.status}).`);
+        publicationsData = parseBibTeX(await response.text())
+          .map((entry, order) => ({ ...createPublication(entry), order }))
+          .sort((a, b) => b.year - a.year || a.order - b.order)
+          .map(({ order, ...publication }) => publication);
+      } catch (error) {
+        console.error('Could not load the publications bibliography.', error);
+        publicationsData = [];
+      }
+    }
 
     // ==================== NAVIGATION ====================
     function navigate(route) {
-      const validRoutes = ['home', 'publications', 'activities', 'cv', 'news', 'contact'];
+      const validRoutes = ['home', 'research', 'publications', 'activities', 'cv', 'news', 'contact'];
       const targetRoute = validRoutes.includes(route) ? route : 'home';
 
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
@@ -869,6 +1143,39 @@
       document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(isOpen));
     }
 
+    function updateThemeToggle() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const lightButton = document.getElementById('themeLightBtn');
+      const darkButton = document.getElementById('themeDarkBtn');
+      const activeClasses = 'px-2.5 py-1 rounded-full transition-colors bg-tealDeep text-paper font-sans';
+      const inactiveClasses = 'px-2.5 py-1 rounded-full transition-colors text-muted hover:text-ink font-sans';
+      lightButton.className = isDark ? inactiveClasses : activeClasses;
+      darkButton.className = isDark ? activeClasses : inactiveClasses;
+      lightButton.setAttribute('aria-label', t('themeLightLabel'));
+      lightButton.setAttribute('title', t('themeLightLabel'));
+      lightButton.setAttribute('aria-pressed', String(!isDark));
+      darkButton.setAttribute('aria-label', t('themeDarkLabel'));
+      darkButton.setAttribute('title', t('themeDarkLabel'));
+      darkButton.setAttribute('aria-pressed', String(isDark));
+    }
+
+    function setTheme(theme) {
+      if (theme !== 'light' && theme !== 'dark') throw new Error(`Unknown color theme: ${theme}`);
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem('site-theme', theme);
+      } catch (error) {
+        console.error('Could not save the appearance preference.', error);
+      }
+      updateThemeToggle();
+    }
+
+    function mountResearchContent() {
+      const content = document.getElementById('researchThemeContent');
+      document.getElementById('researchThemeMount').append(content);
+      content.classList.remove('hidden');
+    }
+
     // ==================== LANGUAGE SWITCHER ====================
     function setLanguage(lang) {
       currentLang = lang;
@@ -890,6 +1197,7 @@
       document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(el => {
         if (d.nav[el.dataset.route]) el.textContent = d.nav[el.dataset.route];
       });
+      updateThemeToggle();
 
       // Home
       document.getElementById('homeName').textContent = d.homeName;
@@ -897,14 +1205,12 @@
       document.getElementById('homeRole').innerHTML = d.homeRole;
       document.getElementById('homeBio').innerHTML = d.homeBio;
       document.getElementById('homeInterestsLabel').textContent = d.homeInterestsLabel;
-      document.getElementById('homeThemesHeading').innerHTML = d.homeThemesHeading;
-      document.getElementById('homeThemesLink').textContent = d.homeThemesLink;
-      document.getElementById('theme1Title').textContent = d.theme1Title;
-      document.getElementById('theme1Desc').textContent = d.theme1Desc;
-      document.getElementById('theme2Title').textContent = d.theme2Title;
-      document.getElementById('theme2Desc').textContent = d.theme2Desc;
-      document.getElementById('theme3Title').textContent = d.theme3Title;
-      document.getElementById('theme3Desc').textContent = d.theme3Desc;
+      document.getElementById('homeThemesHeading').innerHTML = d.researchThemesHeading;
+      document.getElementById('homeThemesLink').textContent = d.researchThemesLink;
+      document.getElementById('researchEyebrow').textContent = d.researchEyebrow;
+      document.getElementById('researchTitle').textContent = d.researchTitle;
+      document.getElementById('researchSubtitle').textContent = d.researchSubtitle;
+      renderResearchThemeLabels();
       document.getElementById('closeThemeSummaryBtn').setAttribute('aria-label', d.closeThemeSummary);
       renderThemeSummary();
       document.getElementById('homeNewsHeading').innerHTML = d.homeNewsHeading;
@@ -1008,9 +1314,25 @@
       renderThemeSummary();
     }
 
+    function renderResearchThemeLabels() {
+      const cardIds = {
+        walks: { eyebrow: 'theme1Eyebrow', title: 'theme1Title', description: 'theme1Desc' },
+        fewBody: { eyebrow: 'theme2Eyebrow', title: 'theme2Title', description: 'theme2Desc' },
+        geometry: { eyebrow: 'theme3Eyebrow', title: 'theme3Title', description: 'theme3Desc' },
+      };
+      researchThemesData.forEach(theme => {
+        const ids = cardIds[theme.id];
+        if (!ids) throw new Error(`Unknown research theme: ${theme.id}`);
+        document.getElementById(ids.eyebrow).textContent = currentLang === 'en' ? theme.eyebrowEn : theme.eyebrowHi;
+        document.getElementById(ids.title).textContent = currentLang === 'en' ? theme.titleEn : theme.titleHi;
+        document.getElementById(ids.description).textContent = currentLang === 'en' ? theme.descriptionEn : theme.descriptionHi;
+      });
+    }
+
     function renderThemeSummary() {
       const panel = document.getElementById('themeSummaryPanel');
       const selectedTheme = researchThemesData.find(theme => theme.id === activeThemeId);
+      const summaryElement = document.getElementById('themeSummaryText');
 
       document.querySelectorAll('.research-theme-card').forEach(card => {
         const isSelected = selectedTheme && card.dataset.themeId === activeThemeId;
@@ -1027,16 +1349,17 @@
         throw new Error(`Unknown research theme: ${activeThemeId}`);
       }
 
-      const titleId = {
-        walks: 'theme1Title',
-        fewBody: 'theme2Title',
-        geometry: 'theme3Title',
-      }[activeThemeId];
+      const title = currentLang === 'en' ? selectedTheme.titleEn : selectedTheme.titleHi;
       const summary = currentLang === 'en' ? selectedTheme.summaryEn : selectedTheme.summaryHi;
 
       panel.classList.remove('hidden');
-      document.getElementById('themeSummaryTitle').textContent = document.getElementById(titleId).textContent;
-      document.getElementById('themeSummaryText').textContent = summary || t('themeSummaryPlaceholder');
+      document.getElementById('themeSummaryTitle').textContent = title;
+      summaryElement.innerHTML = summary || `<p>${escapeHtml(t('themeSummaryPlaceholder'))}</p>`;
+      if (summary && window.MathJax?.typesetPromise) {
+        window.MathJax.typesetPromise([summaryElement]).catch(error => {
+          console.error('Could not typeset equations in the research summary.', error);
+        });
+      }
     }
 
     // ==================== PUBLICATIONS ====================
@@ -1047,13 +1370,13 @@
     }
 
     function renderPubFilters() {
-      const years = ['all', 2026, 2025, 2024, 2022, 2021];
+      const years = ['all', ...new Set(publicationsData.map(publication => publication.year).sort((a, b) => b - a))];
       document.getElementById('pubFilters').innerHTML = years.map(y => `
         <button onclick="setPubYear('${y}')" class="px-3 py-1.5 rounded-full text-xs font-mono border transition-colors ${
           String(pubYearFilter) === String(y)
             ? 'bg-tealDeep text-paper border-tealDeep'
             : 'bg-surface text-muted border-rule hover:border-tealDeep hover:text-ink'
-        }">${y === 'all' ? (currentLang === 'en' ? 'All (9)' : 'सभी (9)') : y}</button>
+        }">${y === 'all' ? `${t('allPapers')} (${publicationsData.length})` : y}</button>
       `).join('');
     }
 
@@ -1069,9 +1392,13 @@
         return matchYear && matchQuery;
       });
 
-      document.getElementById('pubCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'paper' : 'papers'}`;
+      document.getElementById('pubCount').textContent = `${filtered.length} ${filtered.length === 1 ? t('paperSingular') : t('paperPlural')}`;
+      if (!publicationsData.length) {
+        document.getElementById('pubList').innerHTML = `<div class="rounded-2xl border border-dashed border-rule p-10 text-center text-sm text-muted">${escapeHtml(t('publicationsLoadError'))}</div>`;
+        return;
+      }
       if (!filtered.length) {
-        document.getElementById('pubList').innerHTML = `<div class="rounded-2xl border border-dashed border-rule p-10 text-center text-sm text-muted">No publications match your current filter.</div>`;
+        document.getElementById('pubList').innerHTML = `<div class="rounded-2xl border border-dashed border-rule p-10 text-center text-sm text-muted">${escapeHtml(t('noPubMatches'))}</div>`;
         return;
       }
 
@@ -1083,31 +1410,35 @@
             <div class="font-serif text-3xl font-semibold text-tealDeep leading-none md:sticky md:top-24 pt-1">${year}</div>
             <div class="space-y-4">
               ${items.map(p => `
-                <article class="ed-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
+                <article id="publication-${p.key}" class="ed-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
                   <div class="diagram-bg w-24 h-18 sm:w-28 sm:h-20 rounded-xl border border-rule shrink-0 p-2 flex items-center justify-center">
                     ${getPaperSvg(p.icon)}
                   </div>
                   <div class="flex-1 min-w-0 space-y-2">
                     <h3 class="font-serif text-[17.5px] sm:text-[18.5px] font-semibold text-ink leading-snug">
-                      <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-tealDeep transition-colors">${p.title}</a>
+                      ${p.venueUrl ? `<a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-tealDeep transition-colors">${escapeHtml(p.title)}</a>` : escapeHtml(p.title)}
                     </h3>
                     <p class="text-sm text-muted">${p.authors}</p>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
-                      <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-sand border border-rule text-ink hover:border-tealDeep hover:text-tealDeep transition-colors">
-                        <i class="fa-solid fa-book-open text-[10px] text-tealDeep"></i>
-                        <span>${p.venue}</span>
-                      </a>
-                      <a href="${p.arxivUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-indigoTint border border-indigoSlate/25 text-indigoSlate hover:bg-indigoSlate hover:text-paper transition-colors">
-                        <i class="fa-solid fa-file-lines text-xs" aria-hidden="true"></i>
-                        <span>${p.arxiv}</span>
-                      </a>
+                      ${p.venueUrl ? `
+                        <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-sand border border-rule text-ink hover:border-tealDeep hover:text-tealDeep transition-colors">
+                          <i class="fa-solid fa-book-open text-[10px] text-tealDeep"></i>
+                          <span>${escapeHtml(p.venue)}</span>
+                        </a>
+                      ` : `<span class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-sand border border-rule text-ink"><i class="fa-solid fa-book-open text-[10px] text-tealDeep"></i>${escapeHtml(p.venue)}</span>`}
+                      ${p.arxivUrl ? `
+                        <a href="${escapeHtml(p.arxivUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-indigoTint border border-indigoSlate/25 text-indigoSlate hover:bg-indigoSlate hover:text-paper transition-colors">
+                          <i class="fa-solid fa-file-lines text-xs" aria-hidden="true"></i>
+                          <span>${escapeHtml(p.arxiv)}</span>
+                        </a>
+                      ` : ''}
                       ${p.pdfUrl ? `
-                        <a href="${p.pdfUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF for ${p.title}" title="PDF" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors">
+                        <a href="${p.pdfUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF for ${escapeHtml(p.title)}" title="PDF" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors">
                           <i class="fa-solid fa-file-pdf text-xs" aria-hidden="true"></i>
                           <span>PDF</span>
                         </a>
                       ` : ''}
-                      <button onclick='openBibtexModal(${JSON.stringify(p.bibtex)})' class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors sm:ml-auto">
+                      <button onclick="openBibtexModalByKey('${p.key}')" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors sm:ml-auto">
                         <i class="fa-solid fa-quote-left text-[10px]"></i>
                         <span>${t('copyBibtex')}</span>
                       </button>
@@ -1119,6 +1450,22 @@
           </div>
         `;
       }).join('');
+    }
+
+    async function navigateToPublication(key) {
+      navigate('publications');
+      await publicationsReady;
+      const publication = document.getElementById(`publication-${key}`);
+      if (!publication) throw new Error(`Unknown publication: ${key}`);
+      publication.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      publication.classList.add('ring-2', 'ring-tealDeep/40');
+      setTimeout(() => publication.classList.remove('ring-2', 'ring-tealDeep/40'), 1800);
+    }
+
+    function openBibtexModalByKey(key) {
+      const publication = publicationsData.find(item => item.key === key);
+      if (!publication) throw new Error(`Unknown publication: ${key}`);
+      openBibtexModal(publication.bibtex);
     }
 
     function openBibtexModal(bib) {
@@ -1472,7 +1819,10 @@
     }
 
     // ==================== INIT ====================
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      mountResearchContent();
+      publicationsReady = loadPublications();
+      await publicationsReady;
       renderAll();
       const hash = (window.location.hash || '#home').replace('#', '');
       navigate(hash);

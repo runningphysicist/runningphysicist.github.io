@@ -1,10 +1,5 @@
-// EDIT VISIBLE WEBSITE CONTENT HERE: update publications, activities, map places, news, themes, and CV data below.
+// Edit activities, map places, news, CV data, and publication display extras here; bibliography is in publications.bib.
 window.siteContent = {
-  researchThemes: [
-    { id: 'walks', summaryEn: '', summaryHi: '' },
-    { id: 'fewBody', summaryEn: '', summaryHi: '' },
-    { id: 'geometry', summaryEn: '', summaryHi: '' },
-  ],
   activityMapPlaces: [
     { id: 'prague', label: 'Prague, Czech Republic', lat: 50.0755, lng: 14.4378 },
     { id: 'sopot', label: 'Sopot, Poland', lat: 54.4418, lng: 18.5601 },
@@ -93,117 +88,17 @@ window.siteContent = {
       color: 'indigo',
     },
   ],
-  publications: [
-    // After adding a PDF under assets/papers/, set that publication's pdfUrl to its repository-relative path.
-    {
-      year: 2026,
-      icon: 'lattice',
-      title: 'Dynamics of two bosons with density-assisted tunneling in a one-dimensional tilted lattice',
-      authors: 'Muhammad S. Hasan, <strong>Vikash Mittal</strong>, Tomasz Sowiński',
-      venue: 'arXiv:2610.28278 (2026)',
-      venueUrl: 'https://arxiv.org/abs/2610.28278',
-      pdfUrl: '',
-      arxiv: 'arXiv:2610.28278',
-      arxivUrl: 'https://arxiv.org/abs/2610.28278',
-      bibtex: `@article{hasan2026dynamics,\n  author  = {Hasan, Muhammad S. and Mittal, Vikash and Sowi\\'{n}ski, Tomasz},\n  title   = {Dynamics of two bosons with density-assisted tunneling in a one-dimensional tilted lattice},\n  journal = {arXiv preprint arXiv:2610.28278},\n  year    = {2026}\n}`
-    },
-    {
-      year: 2026,
-      icon: 'multicomp',
-      title: 'Controlled dynamics of a multi-component discrete-time quantum walker',
-      authors: '<strong>Vikash Mittal</strong>, Tomasz Sowiński',
-      venue: 'arXiv:2608.13161 (2026)',
-      venueUrl: 'https://arxiv.org/abs/2608.13161',
-      pdfUrl: '',
-      arxiv: 'arXiv:2608.13161',
-      arxivUrl: 'https://arxiv.org/abs/2608.13161',
-      bibtex: `@article{mittal2026controlled,\n  author  = {Mittal, Vikash and Sowi\\'{n}ski, Tomasz},\n  title   = {Controlled dynamics of a multi-component discrete-time quantum walker},\n  journal = {arXiv preprint arXiv:2608.13161},\n  year    = {2026}\n}`
-    },
-    {
-      year: 2026,
-      icon: 'interacting',
-      title: 'Discrete time quantum walk of locally interacting walkers',
-      authors: '<strong>Vikash Mittal</strong>, Tomasz Sowiński',
-      venue: 'Phys. Rev. A 113, 012435 (2026)',
-      venueUrl: 'https://journals.aps.org/pra/abstract/10.1103/tg6f-v65l',
-      pdfUrl: 'assets/papers/localwalkers_2026.pdf',
-      arxiv: 'arXiv:2510.26612',
-      arxivUrl: 'https://arxiv.org/abs/2510.26612',
-      bibtex: `@article{mittal2026interacting,\n  author  = {Mittal, Vikash and Sowi\\'{n}ski, Tomasz},\n  title   = {Discrete time quantum walk of locally interacting walkers},\n  journal = {Phys. Rev. A},\n  volume  = {113},\n  pages   = {012435},\n  year    = {2026}\n}`
-    },
-    {
-      year: 2026,
-      icon: 'magic',
-      title: 'Quantum Magic in Discrete-Time Quantum Walk',
-      authors: '<strong>Vikash Mittal</strong>, Yi-Ping Huang',
-      venue: 'Phys. Rev. Research 8, 013124 (2026)',
-      venueUrl: 'https://journals.aps.org/prresearch/pdf/10.1103/7rwg-lhpv',
-      pdfUrl: 'assets/papers/magic_2026.pdf',
-      arxiv: 'arXiv:2506.17783',
-      arxivUrl: 'https://arxiv.org/abs/2506.17783',
-      bibtex: `@article{mittal2026magic,\n  author  = {Mittal, Vikash and Huang, Yi-Ping},\n  title   = {Quantum Magic in Discrete-Time Quantum Walk},\n  journal = {Phys. Rev. Research},\n  volume  = {8},\n  pages   = {013124},\n  year    = {2026}\n}`
-    },
-    {
-      year: 2025,
-      icon: 'hybrid',
-      title: 'Deterministic generation of hybrid entangled states using quantum walks',
-      authors: 'Jaskaran Singh, <strong>Vikash Mittal</strong>, Soumyakanti Bose',
-      venue: 'Quantum Inf. Process 24, 269 (2025)',
-      venueUrl: 'https://doi.org/10.1007/s11128-025-04886-4',
-      pdfUrl: '',
-      arxiv: 'arXiv:2311.02419',
-      arxivUrl: 'https://arxiv.org/abs/2311.02419',
-      bibtex: `@article{singh2025hybrid,\n  author  = {Singh, Jaskaran and Mittal, Vikash and Bose, Soumyakanti},\n  title   = {Deterministic generation of hybrid entangled states using quantum walks},\n  journal = {Quantum Inf. Process},\n  volume  = {24},\n  pages   = {269},\n  year    = {2025}\n}`
-    },
-    {
-      year: 2024,
-      icon: 'parrondo',
-      title: "Parrondo's paradox in quantum walks with inhomogeneous coins",
-      authors: '<strong>Vikash Mittal</strong>, Yi-Ping Huang',
-      venue: 'Phys. Rev. A 110, 052440 (2024)',
-      venueUrl: 'https://journals.aps.org/pra/abstract/10.1103/PhysRevA.110.052440',
-      pdfUrl: 'assets/papers/parrondo_2024.pdf',
-      arxiv: 'arXiv:2407.16558',
-      arxivUrl: 'https://arxiv.org/abs/2407.16558',
-      bibtex: `@article{mittal2024parrondo,\n  author  = {Mittal, Vikash and Huang, Yi-Ping},\n  title   = {Parrondo's paradox in quantum walks with inhomogeneous coins},\n  journal = {Phys. Rev. A},\n  volume  = {110},\n  pages   = {052440},\n  year    = {2024}\n}`
-    },
-    {
-      year: 2022,
-      icon: 'cavity',
-      title: 'Geometric phase assisted observation of non-inertial cavity-QED effects',
-      authors: 'Navdeep Arya, <strong>Vikash Mittal</strong>, Kinjalk Lochan, Sandeep K. Goyal',
-      venue: 'Phys. Rev. D 106, 045011 (2022)',
-      venueUrl: 'https://journals.aps.org/prd/abstract/10.1103/PhysRevD.106.045011',
-      pdfUrl: 'assets/papers/geometricphase_2022.pdf',
-      arxiv: 'arXiv:2204.06595',
-      arxivUrl: 'https://arxiv.org/abs/2204.06595',
-      bibtex: `@article{arya2022geometric,\n  author  = {Arya, Navdeep and Mittal, Vikash and Lochan, Kinjalk and Goyal, Sandeep K.},\n  title   = {Geometric phase assisted observation of non-inertial cavity-QED effects},\n  journal = {Phys. Rev. D},\n  volume  = {106},\n  pages   = {045011},\n  year    = {2022}\n}`
-    },
-    {
-      year: 2022,
-      icon: 'majorana',
-      title: 'Geometric decomposition of geodesics and null phase curves using Majorana star representation',
-      authors: '<strong>Vikash Mittal</strong>, Akhilesh K.S., Sandeep K. Goyal',
-      venue: 'Phys. Rev. A 105, 052219 (2022)',
-      venueUrl: 'https://journals.aps.org/pra/abstract/10.1103/PhysRevA.105.052219',
-      pdfUrl: 'assets/papers/majorana_2022.pdf',
-      arxiv: 'arXiv:2202.12213',
-      arxivUrl: 'https://arxiv.org/abs/2202.12213',
-      bibtex: `@article{mittal2022majorana,\n  author  = {Mittal, Vikash and Akhilesh, K. S. and Goyal, Sandeep K.},\n  title   = {Geometric decomposition of geodesics and null phase curves using Majorana star representation},\n  journal = {Phys. Rev. A},\n  volume  = {105},\n  pages   = {052219},\n  year    = {2022}\n}`
-    },
-    {
-      year: 2021,
-      icon: 'nonherm',
-      title: 'Persistence of topological phases in non-Hermitian quantum walks',
-      authors: '<strong>Vikash Mittal</strong>, Aswathy Raj, Sanjib Dey, Sandeep K. Goyal',
-      venue: 'Scientific Reports 11, 10262 (2021)',
-      venueUrl: 'https://www.nature.com/articles/s41598-021-89441-8',
-      pdfUrl: '',
-      arxiv: 'arXiv:2007.15500',
-      arxivUrl: 'https://arxiv.org/abs/2007.15500',
-      bibtex: `@article{mittal2021nonhermitian,\n  author  = {Mittal, Vikash and Raj, Aswathy and Dey, Sanjib and Goyal, Sandeep K.},\n  title   = {Persistence of topological phases in non-Hermitian quantum walks},\n  journal = {Scientific Reports},\n  volume  = {11},\n  pages   = {10262},\n  year    = {2021}\n}`
-    },
-  ],
+  publicationExtras: {
+    hasan2026dynamics: { icon: 'lattice' },
+    mittal2026controlled: { icon: 'multicomp' },
+    mittal2026interacting: { icon: 'interacting', pdfUrl: 'assets/papers/localwalkers_2026.pdf' },
+    mittal2026magic: { icon: 'magic', pdfUrl: 'assets/papers/magic_2026.pdf' },
+    singh2025hybrid: { icon: 'hybrid' },
+    mittal2024parrondo: { icon: 'parrondo', pdfUrl: 'assets/papers/parrondo_2024.pdf' },
+    arya2022geometric: { icon: 'cavity', pdfUrl: 'assets/papers/geometricphase_2022.pdf' },
+    mittal2022majorana: { icon: 'majorana', pdfUrl: 'assets/papers/majorana_2022.pdf' },
+    mittal2021nonhermitian: { icon: 'nonherm' },
+  },
   activities: [
     // 16 Presentations
     { type: 'talks', badge: 'Oral', title: 'Discrete-time quantum walk of locally interacting walkers', event: '26th European Conference on Few-Body Problems in Physics (EFB26)', url: 'https://indico.cern.ch/event/1441702/overview', loc: 'Prague, Czech Republic', mapPlace: 'prague', date: 'Aug 17–21, 2026' },
