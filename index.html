@@ -169,6 +169,40 @@
       background-image: radial-gradient(rgba(20, 107, 112, 0.15) 1px, transparent 1px);
       background-size: 14px 14px;
     }
+    .home-explore-art {
+      width: 9rem;
+      height: 9rem;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    :root[data-theme="dark"] .home-explore-link {
+      background-color: #fbf9f5;
+      border-color: #d3d9d4;
+    }
+    :root[data-theme="dark"] .home-explore-link .home-explore-label {
+      color: #1f2421;
+    }
+    :root[data-theme="dark"] .home-explore-link .home-explore-arrow {
+      color: #146b70;
+    }
+    :root[data-theme="dark"] .home-explore-link[data-route="cv"] .home-explore-illustration {
+      background-color: #f2eee7;
+    }
+    :root[data-theme="dark"] .home-explore-link[data-route="research"] .home-explore-illustration {
+      background-color: #e8f3f2;
+    }
+    :root[data-theme="dark"] .home-explore-link[data-route="publications"] .home-explore-illustration {
+      background-color: #eef1f8;
+    }
+    :root[data-theme="dark"] .home-explore-link[data-route="activities"] .home-explore-illustration {
+      background-color: #fdefe8;
+    }
+    :root[data-theme="dark"] .home-explore-link[data-route="contact"] .home-explore-illustration {
+      background-color: #fdf6e7;
+    }
+    :root[data-theme="dark"] #pubList .diagram-bg svg {
+      filter: brightness(1.4);
+    }
     :root[data-theme="dark"] .leaflet-tile {
       filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9);
     }
@@ -206,10 +240,10 @@
       <!-- Desktop Navigation Tabs -->
       <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-muted" aria-label="Primary Navigation">
         <a href="#home" data-route="home" onclick="navigate('home'); return false;" class="nav-item hover:text-ink py-1">Home</a>
+        <a href="#cv" data-route="cv" onclick="navigate('cv'); return false;" class="nav-item hover:text-ink py-1">About Me</a>
         <a href="#research" data-route="research" onclick="navigate('research'); return false;" class="nav-item hover:text-ink py-1">Research</a>
         <a href="#publications" data-route="publications" onclick="navigate('publications'); return false;" class="nav-item hover:text-ink py-1">Publications</a>
         <a href="#activities" data-route="activities" onclick="navigate('activities'); return false;" class="nav-item hover:text-ink py-1">Activities</a>
-        <a href="#cv" data-route="cv" onclick="navigate('cv'); return false;" class="nav-item hover:text-ink py-1">CV</a>
         <a href="#news" data-route="news" onclick="navigate('news'); return false;" class="nav-item hover:text-ink py-1">News</a>
         <a href="#contact" data-route="contact" onclick="navigate('contact'); return false;" class="nav-item hover:text-ink py-1">Contact Me</a>
       </nav>
@@ -243,10 +277,10 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-rule bg-surface px-4 py-3 space-y-1 shadow-sm">
       <button data-route="home" onclick="navigate('home'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Home</button>
+      <button data-route="cv" onclick="navigate('cv'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">About Me</button>
       <button data-route="research" onclick="navigate('research'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Research</button>
       <button data-route="publications" onclick="navigate('publications'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Publications</button>
       <button data-route="activities" onclick="navigate('activities'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Activities</button>
-      <button data-route="cv" onclick="navigate('cv'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">CV</button>
       <button data-route="news" onclick="navigate('news'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">News</button>
       <button data-route="contact" onclick="navigate('contact'); toggleMobileMenu(false)" class="mobile-nav-item block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-ink hover:bg-paper transition-colors">Contact Me</button>
     </div>
@@ -306,7 +340,7 @@
 
           <p class="text-[15.5px] font-medium text-muted leading-snug"><i class="fa-solid fa-building-columns text-tealDeep mr-1.5"></i><span id="homeRole"></span></p>
 
-          <p id="homeBio" class="text-[15.5px] leading-relaxed text-ink/90 max-w-2xl mx-auto md:mx-0"></p>
+          <div id="homeBio" class="text-[15.5px] leading-relaxed text-ink/90 max-w-2xl mx-auto md:mx-0 space-y-3"></div>
 
           <!-- Colorful Research Interest Pills -->
           <div class="pt-1 space-y-2">
@@ -419,6 +453,57 @@
         </section>
       </div>
 
+      <section class="pt-8 border-t border-rule space-y-5" aria-labelledby="homeExploreHeading">
+        <h2 id="homeExploreHeading" class="font-serif text-2xl font-semibold text-ink">Explore</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+          <a href="#cv" data-route="cv" onclick="navigate('cv'); return false;" class="home-explore-link ed-card group rounded-2xl overflow-hidden flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tealDeep">
+            <div class="home-explore-illustration h-40 bg-sand flex items-center justify-center">
+              <img src="assets/characters/about-me.svg" class="home-explore-art" alt="" />
+            </div>
+            <div class="p-4 flex-1 flex items-center justify-between gap-2">
+              <span class="home-explore-label font-serif font-semibold text-ink">About Me</span>
+              <span class="home-explore-arrow text-tealDeep group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+          <a href="#research" data-route="research" onclick="navigate('research'); return false;" class="home-explore-link ed-card group rounded-2xl overflow-hidden flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tealDeep">
+            <div class="home-explore-illustration h-40 bg-tealTint flex items-center justify-center">
+              <img src="assets/characters/research.svg" class="home-explore-art" alt="" />
+            </div>
+            <div class="p-4 flex-1 flex items-center justify-between gap-2">
+              <span class="home-explore-label font-serif font-semibold text-ink">Research</span>
+              <span class="home-explore-arrow text-tealDeep group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+          <a href="#publications" data-route="publications" onclick="navigate('publications'); return false;" class="home-explore-link ed-card group rounded-2xl overflow-hidden flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tealDeep">
+            <div class="home-explore-illustration h-40 bg-indigoTint flex items-center justify-center">
+              <img src="assets/characters/publications.svg" class="home-explore-art" alt="" />
+            </div>
+            <div class="p-4 flex-1 flex items-center justify-between gap-2">
+              <span class="home-explore-label font-serif font-semibold text-ink">Publications</span>
+              <span class="home-explore-arrow text-indigoSlate group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+          <a href="#activities" data-route="activities" onclick="navigate('activities'); return false;" class="home-explore-link ed-card group rounded-2xl overflow-hidden flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tealDeep">
+            <div class="home-explore-illustration h-40 bg-coralTint flex items-center justify-center">
+              <img src="assets/characters/activities.svg" class="home-explore-art" alt="" />
+            </div>
+            <div class="p-4 flex-1 flex items-center justify-between gap-2">
+              <span class="home-explore-label font-serif font-semibold text-ink">Activities</span>
+              <span class="home-explore-arrow text-coral group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+          <a href="#contact" data-route="contact" onclick="navigate('contact'); return false;" class="home-explore-link ed-card group rounded-2xl overflow-hidden flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tealDeep">
+            <div class="home-explore-illustration h-40 bg-amberTint flex items-center justify-center">
+              <img src="assets/characters/contact.svg" class="home-explore-art" alt="" />
+            </div>
+            <div class="p-4 flex-1 flex items-center justify-between gap-2">
+              <span class="home-explore-label font-serif font-semibold text-ink">Contact Me</span>
+              <span class="home-explore-arrow text-saffron group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
       <!-- Latest News Strip (Top 3) -->
       <div class="pt-8 border-t border-rule space-y-5">
         <div class="flex items-baseline justify-between gap-4">
@@ -453,9 +538,7 @@
           </h1>
           <span id="pubCount" class="text-xs font-mono text-muted">9 papers (2021–2026)</span>
         </div>
-        <p id="pubSubtitle" class="text-sm text-muted max-w-2xl">
-          <!-- Complete list of journal articles and arXiv preprints ordered reverse chronologically, each paired with a schematic figure. -->
-        </p>
+        <p id="pubSubtitle" class="text-sm text-muted max-w-2xl"></p>
       </div>
 
       <!-- Controls: Year Filter Pills + Live Search -->
@@ -523,7 +606,7 @@
         <div class="space-y-1">
           <span class="text-[11px] font-mono uppercase tracking-widest text-saffron font-semibold" id="cvEyebrow">Academic Record</span>
           <h1 id="cvTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
-            <i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>Curriculum Vitae
+            <i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>About Me
           </h1>
         </div>
         <a href="assets/cv.pdf" download class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tealDeep text-paper text-sm font-medium hover:bg-coral transition-colors self-start sm:self-auto shadow-sm">
@@ -733,13 +816,14 @@
           research: 'Research',
           publications: 'Publications',
           activities: 'Activities',
-          cv: 'CV',
+          cv: 'About Me',
           news: 'News',
           contact: 'Contact Me',
         },
         homeName: 'Vikash Mittal',
         homeSubName: 'विकास मित्तल',
         homeInterestsLabel: 'Research Interests',
+        homeExploreHeading: 'Explore',
         researchEyebrow: 'Research Themes',
         researchTitle: 'Research',
         researchSubtitle: 'Select a theme to explore its questions, methods, and related publications.',
@@ -759,7 +843,6 @@
         paperPlural: 'papers',
         noPubMatches: 'No publications match your current filter.',
         publicationsLoadError: 'The bibliography could not be loaded. Please try again later.',
-        // pubSubtitle: 'Complete list of journal articles and arXiv preprints ordered reverse chronologically, each paired with a schematic figure.',
         copyBibtex: 'BibTeX',
         actEyebrow: 'Talks & Research Visits',
         actTitle: '<i class="fa-solid fa-person-chalkboard text-coral mr-2 text-2xl"></i>Activities',
@@ -772,7 +855,7 @@
         actUndated: 'Undated',
         actNoMatches: 'No activities match this filter.',
         cvEyebrow: 'Academic Record',
-        cvTitle: '<i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>Curriculum Vitae',
+        cvTitle: '<i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>About Me',
         cvDownloadBtn: 'Download CV',
         cvTimelineTitle: 'Career Timeline',
         cvFullTitle: 'Additional details',
@@ -799,6 +882,12 @@
         labelAffiliation: 'Affiliation (optional)',
         labelTopic: 'Topic',
         labelMessage: 'Message *',
+        placeholderName: 'Your name',
+        placeholderAffiliation: 'Institution',
+        placeholderMessage: 'Write your message here…',
+        topicCollaboration: 'Collaboration',
+        topicTalk: 'Talk Invitation',
+        topicGeneral: 'General Inquiry',
         contactFormBtn: 'Send Message',
         footerCopy: '© 2026 Vikash Mittal',
         toast_bibtex: 'BibTeX copied to clipboard!',
@@ -810,13 +899,14 @@
           research: 'शोध',
           publications: 'प्रकाशन',
           activities: 'गतिविधियाँ',
-          cv: 'सीवी',
+          cv: 'मेरे बारे में',
           news: 'समाचार',
           contact: 'संपर्क करें',
         },
         homeName: 'विकास मित्तल',
         homeSubName: 'Vikash Mittal',
         homeInterestsLabel: 'शोध क्षेत्र',
+        homeExploreHeading: 'और जानें',
         researchEyebrow: 'शोध विषय',
         researchTitle: 'शोध',
         researchSubtitle: 'किसी विषय के प्रश्नों, विधियों और संबंधित प्रकाशनों को देखने के लिए चुनें।',
@@ -835,7 +925,7 @@
         paperPlural: 'शोध-पत्र',
         noPubMatches: 'वर्तमान फ़िल्टर से कोई प्रकाशन नहीं मिला।',
         publicationsLoadError: 'प्रकाशन सूची लोड नहीं हो सकी। कृपया बाद में पुनः प्रयास करें।',
-        pubSubtitle: 'जर्नल लेखों और arXiv प्रीप्रिंट की उल्टे कालानुक्रमिक सूची, प्रत्येक के साथ प्रतीकात्मक चित्र।',
+        pubSubtitle: 'जर्नल लेख और प्रीप्रिंट, सबसे नए से सबसे पुराने क्रम में।',
         copyBibtex: 'BibTeX',
         actEyebrow: 'व्याख्यान और शोध यात्राएँ',
         actTitle: '<i class="fa-solid fa-person-chalkboard text-coral mr-2 text-2xl"></i>गतिविधियाँ',
@@ -848,7 +938,7 @@
         actUndated: 'तारीख़ उपलब्ध नहीं',
         actNoMatches: 'इस फ़िल्टर से कोई गतिविधि नहीं मिली।',
         cvEyebrow: 'शैक्षणिक रिकॉर्ड',
-        cvTitle: '<i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>जीवन वृत्त (CV)',
+        cvTitle: '<i class="fa-solid fa-file-lines text-tealDeep mr-2 text-2xl"></i>मेरे बारे में',
         cvDownloadBtn: 'सीवी डाउनलोड करें',
         cvTimelineTitle: 'करियर समयरेखा',
         cvFullTitle: 'अन्य विवरण',
@@ -875,6 +965,12 @@
         labelAffiliation: 'संस्थान (वैकल्पिक)',
         labelTopic: 'विषय',
         labelMessage: 'संदेश *',
+        placeholderName: 'आपका नाम',
+        placeholderAffiliation: 'संस्थान',
+        placeholderMessage: 'अपना संदेश यहाँ लिखें…',
+        topicCollaboration: 'शोध सहयोग',
+        topicTalk: 'व्याख्यान का निमंत्रण',
+        topicGeneral: 'सामान्य पूछताछ',
         contactFormBtn: 'संदेश भेजें',
         footerCopy: '© 2026 विकास मित्तल',
         toast_bibtex: 'BibTeX कॉपी हो गया!',
@@ -1043,7 +1139,10 @@
         throw new Error(`BibTeX entry ${entry.key} needs a title, author, and valid year.`);
       }
       const title = cleanBibValue(fields.title);
-      const authorNames = fields.author.split(/\s+and\s+/i).map(cleanBibValue);
+      const authorNames = fields.author.split(/\s+and\s+/i).map(name => {
+        const parts = cleanBibValue(name).split(',').map(part => part.trim());
+        return parts.length === 2 ? `${parts[1]} ${parts[0]}` : parts.join(', ');
+      });
       const authors = authorNames.map(author => author === 'Vikash Mittal'
         ? `<strong>${escapeHtml(author)}</strong>`
         : escapeHtml(author)).join(', ');
@@ -1185,8 +1284,12 @@
       document.getElementById('homeName').textContent = d.homeName;
       document.getElementById('homeSubName').textContent = d.homeSubName;
       document.getElementById('homeRole').textContent = home.homeRole;
-      document.getElementById('homeBio').innerHTML = home.homeBio;
+      document.getElementById('homeBio').innerHTML = home.homeBio.map(paragraph => `<p>${paragraph}</p>`).join('');
       document.getElementById('homeInterestsLabel').textContent = d.homeInterestsLabel;
+      document.getElementById('homeExploreHeading').textContent = d.homeExploreHeading;
+      document.querySelectorAll('.home-explore-link').forEach(link => {
+        link.querySelector('.home-explore-label').textContent = d.nav[link.dataset.route];
+      });
       document.getElementById('homeThemesHeading').innerHTML = d.researchThemesHeading;
       document.getElementById('homeThemesLink').textContent = d.researchThemesLink;
       document.getElementById('researchEyebrow').textContent = d.researchEyebrow;
@@ -1283,6 +1386,13 @@
       document.getElementById('labelAffiliation').textContent = d.labelAffiliation;
       document.getElementById('labelTopic').textContent = d.labelTopic;
       document.getElementById('labelMessage').textContent = d.labelMessage;
+      document.getElementById('cName').placeholder = d.placeholderName;
+      document.getElementById('cAffiliation').placeholder = d.placeholderAffiliation;
+      document.getElementById('cMessage').placeholder = d.placeholderMessage;
+      const topicOptions = document.getElementById('cTopic').options;
+      topicOptions[0].textContent = d.topicCollaboration;
+      topicOptions[1].textContent = d.topicTalk;
+      topicOptions[2].textContent = d.topicGeneral;
       document.getElementById('contactFormBtn').textContent = d.contactFormBtn;
       updateContactFormAvailability();
 
@@ -1392,48 +1502,36 @@
       document.getElementById('pubList').innerHTML = years.map(year => {
         const items = filtered.filter(p => p.year === year);
         return `
-          <div class="grid md:grid-cols-[76px_1fr] gap-4 md:gap-7 items-start">
-            <div class="font-serif text-3xl font-semibold text-tealDeep leading-none md:sticky md:top-24 pt-1">${year}</div>
-            <div class="space-y-4">
+          <section class="grid md:grid-cols-[76px_1fr] gap-4 md:gap-7 items-start">
+            <h2 class="font-serif text-3xl font-semibold text-tealDeep leading-none md:sticky md:top-24 pt-1">${year}</h2>
+            <div class="divide-y divide-rule">
               ${items.map(p => `
-                <article id="publication-${p.key}" class="ed-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
-                  <div class="diagram-bg w-24 h-18 sm:w-28 sm:h-20 rounded-xl border border-rule shrink-0 p-2 flex items-center justify-center">
+                <article id="publication-${p.key}" class="scroll-mt-24 py-5 first:pt-0 flex items-start gap-3 sm:gap-5">
+                  <div class="diagram-bg w-20 h-16 sm:w-24 sm:h-20 shrink-0 rounded-xl p-1.5" aria-hidden="true">
                     ${getPaperSvg(p.icon)}
                   </div>
-                  <div class="flex-1 min-w-0 space-y-2">
+                  <div class="min-w-0 flex-1 space-y-2">
                     <h3 class="font-serif text-[17.5px] sm:text-[18.5px] font-semibold text-ink leading-snug">
-                      ${p.venueUrl ? `<a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-tealDeep transition-colors">${escapeHtml(p.title)}</a>` : escapeHtml(p.title)}
+                      ${p.venueUrl ? `<a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-tealDeep hover:underline underline-offset-4 transition-colors">${escapeHtml(p.title)}</a>` : escapeHtml(p.title)}
                     </h3>
                     <p class="text-sm text-muted">${p.authors}</p>
-                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
                       ${p.venueUrl ? `
-                        <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-sand border border-rule text-ink hover:border-tealDeep hover:text-tealDeep transition-colors">
-                          <i class="fa-solid fa-book-open text-[10px] text-tealDeep"></i>
-                          <span>${escapeHtml(p.venue)}</span>
-                        </a>
-                      ` : `<span class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-sand border border-rule text-ink"><i class="fa-solid fa-book-open text-[10px] text-tealDeep"></i>${escapeHtml(p.venue)}</span>`}
-                      ${p.arxivUrl ? `
-                        <a href="${escapeHtml(p.arxivUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-indigoTint border border-indigoSlate/25 text-indigoSlate hover:bg-indigoSlate hover:text-paper transition-colors">
-                          <i class="fa-solid fa-file-lines text-xs" aria-hidden="true"></i>
-                          <span>${escapeHtml(p.arxiv)}</span>
-                        </a>
+                        <a href="${p.venueUrl}" target="_blank" rel="noopener noreferrer" class="italic text-ink/80 underline decoration-rule underline-offset-4 hover:text-tealDeep hover:decoration-tealDeep transition-colors">${escapeHtml(p.venue)}</a>
+                      ` : `<span class="italic text-ink/80">${escapeHtml(p.venue)}</span>`}
+                      ${p.arxivUrl && p.arxivUrl !== p.venueUrl ? `
+                        <a href="${escapeHtml(p.arxivUrl)}" target="_blank" rel="noopener noreferrer" class="text-tealDeep underline decoration-rule underline-offset-4 hover:decoration-tealDeep transition-colors">${escapeHtml(p.arxiv)}</a>
                       ` : ''}
                       ${p.pdfUrl ? `
-                        <a href="${p.pdfUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF for ${escapeHtml(p.title)}" title="PDF" class="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors">
-                          <i class="fa-solid fa-file-pdf text-xs" aria-hidden="true"></i>
-                          <span>PDF</span>
-                        </a>
+                        <a href="${p.pdfUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF for ${escapeHtml(p.title)}" title="PDF" class="text-tealDeep underline decoration-rule underline-offset-4 hover:decoration-tealDeep transition-colors">PDF</a>
                       ` : ''}
-                      <button onclick="openBibtexModalByKey('${p.key}')" class="inline-flex items-center gap-1.5 font-mono text-[11.5px] px-2.5 py-1 rounded-lg bg-coralTint border border-coral/25 text-coral hover:bg-coral hover:text-paper transition-colors sm:ml-auto">
-                        <i class="fa-solid fa-quote-left text-[10px]"></i>
-                        <span>${t('copyBibtex')}</span>
-                      </button>
+                      <button type="button" onclick="openBibtexModalByKey('${p.key}')" class="text-tealDeep underline decoration-rule underline-offset-4 hover:decoration-tealDeep transition-colors">${t('copyBibtex')}</button>
                     </div>
                   </div>
                 </article>
               `).join('')}
             </div>
-          </div>
+          </section>
         `;
       }).join('');
     }
